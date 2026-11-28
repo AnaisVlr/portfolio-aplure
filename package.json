@@ -14,7 +14,10 @@
     "check": "astro check",
     "lint": "eslint . && stylelint --allow-empty-input \"src/**/*.{css,astro}\"",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:a11y": "node tests/a11y.mjs",
+    "test:html": "html-validate \"dist/**/*.html\"",
+    "test:lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -24,12 +27,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.14.0",
+    "html-validate": "^11.23.0",
     "playwright": "^1.63.0",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.1",
