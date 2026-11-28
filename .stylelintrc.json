@@ -3,6 +3,9 @@
   "rules": {
     "selector-class-pattern": null,
     "custom-property-pattern": null,
-    "no-descending-specificity": null
+    "custom-property-empty-line-before": null,
+    "no-descending-specificity": null,
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global"] }],
+    "value-keyword-case": ["lower", { "ignoreProperties": ["/^--font/", "font-family"] }]
   }
 }

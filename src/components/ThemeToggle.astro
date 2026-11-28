@@ -1,0 +1,89 @@
+---
+/** Bascule clair / sombre. Le choix est mémorisé ; le thème clair est celui par défaut. */
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { a11y } = t(Astro.props.locale);
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  aria-pressed="false"
+  data-label-dark={a11y.themeDark}
+  data-label-light={a11y.themeLight}
+  aria-label={a11y.themeDark}
+>
+  <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+  </svg>
+  <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+    const sync = () => {
+      const dark = root.dataset.theme === 'dark';
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute(
+        'aria-label',
+        (dark ? button.dataset.labelLight : button.dataset.labelDark) ?? '',
+      );
+    };
+    sync();
+    button.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      if (dark) root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch {
+        /* stockage indisponible : le choix vaut pour la page en cours */
+      }
+      sync();
+    });
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-surface);
+  }
+
+  svg {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-sun,
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+</style>

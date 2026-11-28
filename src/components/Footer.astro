@@ -1,0 +1,93 @@
+---
+import { site } from '@/config/site';
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { footer, a11y } = t(Astro.props.locale);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="tagline">
+      {footer.tagline} <em>{footer.taglineEm}</em>
+    </p>
+    <div class="bottom">
+      <p class="soft">{footer.sobriety}</p>
+      <ul class="links" role="list">
+        <li>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <a href={site.linkedin} target="_blank" rel="noopener me">
+            {footer.linkedin}
+            <span class="visually-hidden"> {a11y.newTab}</span>
+          </a>
+        </li>
+        <li class="soft">{footer.copyright(new Date().getFullYear())}</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 32px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .container {
+    display: grid;
+    gap: 16px;
+  }
+
+  .tagline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.32rem + 0.75vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .tagline em {
+    color: var(--color-rose);
+  }
+
+  .bottom {
+    display: grid;
+    gap: 16px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .soft {
+    color: var(--color-text-soft);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  @media (width >= 60rem) {
+    .site-footer {
+      padding-block: 48px;
+    }
+
+    .container {
+      gap: 24px;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .links a[href^='mailto'] {
+      text-decoration: none;
+    }
+  }
+</style>
