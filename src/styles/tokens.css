@@ -8,6 +8,7 @@
   --color-text: #0b1d51;
   --color-text-soft: rgb(11 29 81 / 78%);
   --color-line: #4a5fb0;
+  --color-label: #4a5fb0;
   --color-surface: rgb(111 134 214 / 10%);
   --color-grid: rgb(111 134 214 / 30%);
   --color-rose: #c41e63;
@@ -28,6 +29,9 @@
   --color-text: #f6f2ea;
   --color-text-soft: rgb(246 242 234 / 78%);
   --color-line: #6f86d6;
+
+  /* Libellés en petit texte : plus clair que les filets pour atteindre 4,5:1. */
+  --color-label: #9aabeb;
   --color-surface: rgb(111 134 214 / 8%);
   --color-grid: rgb(111 134 214 / 22%);
   --color-rose: #ff5fa8;
