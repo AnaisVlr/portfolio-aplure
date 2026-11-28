@@ -1,0 +1,77 @@
+---
+/** Lien stylé en bouton. Primaire = rose (un seul par écran), secondaire = contour. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  variant?: 'primary' | 'secondary';
+  size?: 'md' | 'sm';
+  block?: boolean;
+}
+
+const { variant = 'primary', size = 'md', block = false, class: className, ...attrs } = Astro.props;
+---
+
+<a
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, { 'btn--block': block }, className]}
+  {...attrs}
+>
+  <slot />
+  <span class="btn__arrow" aria-hidden="true">
+    →
+  </span>
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .btn--sm {
+    padding: 10px 16px;
+  }
+
+  .btn--block {
+    width: 100%;
+  }
+
+  .btn--primary {
+    background: var(--color-rose);
+    color: var(--color-on-accent);
+  }
+
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--color-rose) 85%, var(--color-text));
+  }
+
+  .btn--secondary {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  .btn--secondary:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .btn__arrow {
+    transition: translate 0.2s;
+  }
+
+  .btn:hover .btn__arrow {
+    translate: 3px 0;
+  }
+</style>
