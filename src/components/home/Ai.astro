@@ -1,0 +1,206 @@
+---
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { ai } = t(Astro.props.locale).home;
+---
+
+<section class="section container" aria-labelledby="ai-title">
+  <h2 id="ai-title" class="title" set:html={ai.title} />
+
+  <div class="intro">
+    <p class="intro__text">{ai.intro}</p>
+    <div class="example">
+      <p class="example__title">{ai.exampleTitle}</p>
+      <p class="example__text">{ai.example}</p>
+    </div>
+  </div>
+
+  <div class="columns">
+    {ai.columns.map((column) => (
+      <div class="column">
+        <h3 class="column__title">{column.title}</h3>
+        <ul class="bullets column__list" role="list">
+          {column.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="transparency">
+    <div class="label">
+      <h3 class="label__title">
+        {ai.label.title} <span class="label__subtitle">{ai.label.subtitle}</span>
+      </h3>
+      <dl class="label__rows">
+        {ai.label.rows.map((row) => (
+          <div class="label__row">
+            <dt>{row.key}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <p class="hand note">{ai.note}</p>
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .intro {
+    display: grid;
+    gap: 32px;
+  }
+
+  .intro__text {
+    font-size: var(--text-lead);
+  }
+
+  .example {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 24px;
+    border-inline-start: 3px solid var(--color-rose);
+  }
+
+  .example__title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-rose);
+  }
+
+  .example__text {
+    color: var(--color-text-soft);
+  }
+
+  .columns {
+    display: grid;
+    gap: 32px;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-block-start: 20px;
+    border-top: 2px solid var(--color-text);
+  }
+
+  .column__title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .column__list {
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .transparency {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .label {
+    width: 100%;
+    max-width: 440px;
+    padding: 16px 20px;
+    border: 2px solid var(--color-text);
+    border-radius: 2px;
+    background: var(--color-bg);
+  }
+
+  .label__title {
+    display: flex;
+    flex-direction: column;
+    padding-block-end: 4px;
+    border-bottom: 8px solid var(--color-text);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .label__subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--color-text-soft);
+  }
+
+  .label__row {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--color-text);
+  }
+
+  .label__row:last-child {
+    border-bottom: 0;
+  }
+
+  .label__row dt {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .label__row dd {
+    max-width: 260px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    text-align: end;
+  }
+
+  .note {
+    --tilt: 3deg;
+
+    color: var(--color-violet);
+  }
+
+  @media (width >= 40rem) {
+    .columns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .intro {
+      grid-template-columns: 1fr minmax(0, 560px);
+      gap: 64px;
+    }
+
+    .columns {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .transparency {
+      flex-direction: row;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .label {
+      flex: 0 0 440px;
+    }
+  }
+</style>

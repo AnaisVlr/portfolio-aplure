@@ -8,9 +8,11 @@ interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  /** Grille 12 colonnes décorative derrière le haut de page. */
+  grid?: boolean;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, grid = false } = Astro.props;
 const { meta, a11y } = t(locale);
 const homeHref = '/';
 ---
@@ -46,6 +48,7 @@ const homeHref = '/';
     <a class="skip-link" href="#main">
       {a11y.skipLink}
     </a>
+    {grid && <div class="grid-deco" aria-hidden="true" />}
     <Header locale={locale} homeHref={homeHref} />
     <main id="main" tabindex="-1">
       <slot />
@@ -70,6 +73,32 @@ const homeHref = '/';
 
   .skip-link:focus {
     translate: 0;
+  }
+
+  .grid-deco {
+    display: none;
+  }
+
+  @media (width >= 48rem) {
+    .grid-deco {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      display: block;
+      width: calc(100% - 2 * var(--gutter));
+      max-width: var(--content-max);
+      height: 1000px;
+      margin-inline: auto;
+      background:
+        linear-gradient(var(--color-grid), var(--color-grid)) right / 1px 100% no-repeat,
+        linear-gradient(to right, var(--color-grid) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%;
+      mask-image: linear-gradient(#000 40%, transparent);
+    }
+  }
+
+  /* Les décorations (eucalyptus, tampon) peuvent dépasser : pas de défilement horizontal. */
+  main {
+    overflow-x: clip;
   }
 
   main:focus {

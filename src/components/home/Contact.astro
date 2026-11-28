@@ -1,0 +1,163 @@
+---
+import Button from '@/components/Button.astro';
+import { site } from '@/config/site';
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { home, a11y } = t(Astro.props.locale);
+const { contact } = home;
+---
+
+<section id="contact" class="section container" aria-labelledby="contact-title" tabindex="-1">
+  <div class="block inverse">
+    <h2 id="contact-title" class="title">
+      {contact.title}
+    </h2>
+    <p class="lead" set:html={contact.lead} />
+
+    <div class="doors">
+      <div class="door door--project">
+        <h3 class="door__title">{contact.project.title}</h3>
+        <p class="soft">{contact.project.audience}</p>
+        <ul class="bullets door__list" role="list">
+          {contact.project.items.map((item) => (
+            <li set:html={item} />
+          ))}
+        </ul>
+        <p class="soft">{contact.project.honesty}</p>
+        <div class="action">
+          <Button href={`mailto:${site.email}`}>{contact.project.cta}</Button>
+          <p class="hand note">{contact.project.note}</p>
+        </div>
+      </div>
+
+      <div class="door door--hiring">
+        <h3 class="door__title">{contact.hiring.title}</h3>
+        <p class="soft">{contact.hiring.text}</p>
+        <Button href={site.linkedin} variant="secondary" target="_blank" rel="noopener me">
+          {contact.hiring.cta}
+          <span class="visually-hidden"> {a11y.newTab}</span>
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block-end: 64px;
+    scroll-margin-top: 16px;
+  }
+
+  .section:focus {
+    outline: none;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 20px;
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .lead :global(strong) {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .soft {
+    color: var(--color-text-soft);
+  }
+
+  .doors {
+    display: grid;
+    gap: 24px;
+    margin-block-start: 8px;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 24px 20px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+
+  .door--project {
+    background: var(--color-surface);
+  }
+
+  .door__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .door__list :global(strong) {
+    font-weight: 600;
+  }
+
+  .action {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .action :global(.btn),
+  .door--hiring :global(.btn) {
+    width: 100%;
+  }
+
+  .note {
+    --tilt: 3deg;
+
+    font-size: 1.625rem;
+    color: var(--color-rose);
+  }
+
+  @media (width >= 48rem) {
+    .section {
+      padding-block-end: 96px;
+    }
+
+    .block {
+      gap: 40px;
+      padding: clamp(40px, 5.5vw, 80px);
+    }
+
+    .door {
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .action {
+      flex-flow: row wrap;
+      gap: 16px 24px;
+      align-items: center;
+    }
+
+    .action :global(.btn),
+    .door--hiring :global(.btn) {
+      width: auto;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .doors {
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      margin: 0;
+    }
+  }
+</style>
