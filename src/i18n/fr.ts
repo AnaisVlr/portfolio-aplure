@@ -11,6 +11,7 @@ export const fr = {
     themeDark: 'Activer le thème sombre',
     themeLight: 'Activer le thème clair',
     newTab: '(nouvel onglet)',
+    switchLang: 'English version',
   },
   header: { cta: 'On en parle ?' },
   footer: {

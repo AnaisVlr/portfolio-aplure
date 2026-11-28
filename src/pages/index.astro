@@ -1,22 +1,5 @@
 ---
-import Ai from '@/components/home/Ai.astro';
-import Career from '@/components/home/Career.astro';
-import Contact from '@/components/home/Contact.astro';
-import Hats from '@/components/home/Hats.astro';
-import Hero from '@/components/home/Hero.astro';
-import Offstage from '@/components/home/Offstage.astro';
-import Worksite from '@/components/home/Worksite.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-
-const locale = 'fr';
+import Home from '@/views/Home.astro';
 ---
 
-<BaseLayout locale={locale} grid>
-  <Hero locale={locale} />
-  <Hats locale={locale} />
-  <Career locale={locale} />
-  <Ai locale={locale} />
-  <Offstage locale={locale} />
-  <Worksite locale={locale} />
-  <Contact locale={locale} />
-</BaseLayout>
+<Home locale="fr" />
