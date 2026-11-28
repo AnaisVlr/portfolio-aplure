@@ -15,6 +15,15 @@ export const en: Dictionary = {
     switchLang: 'Version française',
   },
   header: { cta: "Let's talk?" },
+  blog: {
+    title: 'Worksite notes',
+    description:
+      'Articles about product design, lean and accessible development, and how to build useful digital tools.',
+    empty: 'The first notes are coming soon.',
+    published: 'Published on',
+    updated: 'Updated on',
+    back: 'All notes',
+  },
   footer: {
     tagline: 'I say no to projects that harm the world.',
     taglineEm: 'And yes to plenty of others.',

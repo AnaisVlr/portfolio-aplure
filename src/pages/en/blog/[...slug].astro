@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { parsePostId } from '@/lib/blog';
+import BlogPost from '@/views/BlogPost.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (post) => import.meta.env.DEV || !post.data.draft);
+  return posts
+    .filter((post) => parsePostId(post.id).locale === 'en')
+    .map((post) => ({
+      params: { slug: parsePostId(post.id).slug },
+      props: {
+        post,
+        translation: posts.find(
+          (other) =>
+            other !== post &&
+            post.data.translationKey &&
+            other.data.translationKey === post.data.translationKey,
+        ),
+      },
+    }));
+}
+
+const { post, translation } = Astro.props;
+---
+
+<BlogPost post={post} translation={translation} />

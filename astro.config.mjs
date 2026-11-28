@@ -1,8 +1,15 @@
 // @ts-check
+import { readdirSync } from 'node:fs';
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // URL publique du site : à remplacer par le nom de domaine définitif.
 const site = process.env.SITE_URL ?? 'https://portfolio-aplure.pages.dev';
+
+// Vrai dès qu'un article publié (hors modèles « _ ») existe.
+const hasPosts = readdirSync('src/content/blog', { recursive: true }).some((file) =>
+  /(^|\/)[^_/][^/]*\.mdx?$/.test(String(file)),
+);
 
 export default defineConfig({
   site,
@@ -13,4 +20,11 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: 'always' },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },
+      // Le blog vide n'est pas indexé tant qu'aucun article n'est publié.
+      filter: (page) => !/\/blog\/$/.test(page) || hasPosts,
+    }),
+  ],
 });
