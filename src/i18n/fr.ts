@@ -14,6 +14,15 @@ export const fr = {
     switchLang: 'English version',
   },
   header: { cta: 'On en parle ?' },
+  blog: {
+    title: 'Notes de chantier',
+    description:
+      'Articles sur le product design, le développement sobre et accessible, et la façon de construire des outils numériques utiles.',
+    empty: 'Les premières notes arrivent bientôt.',
+    published: 'Publié le',
+    updated: 'Mis à jour le',
+    back: 'Toutes les notes',
+  },
   footer: {
     tagline: 'Je dis non aux projets qui abîment le monde.',
     taglineEm: "Et oui à plein d'autres.",

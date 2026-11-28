@@ -22,3 +22,19 @@ npm run dev      # http://localhost:4321
 - **Commits** : [convention Angular](https://www.conventionalcommits.org/) (`feat`, `fix`, `docs`, `chore`, `ci`…).
 - **Branches** : une branche par sujet (`feat/…`, `fix/…`, `chore/…`), fusionnée par **squash merge**.
   Le titre de la PR devient le message du commit : il est vérifié par la CI.
+
+## Publier un article
+
+1. Copier `src/content/blog/fr/_modele.md` vers `src/content/blog/fr/mon-article.md` (le nom du fichier devient l'URL).
+2. Remplir le titre, la description (50 à 160 caractères, utilisée par Google) et la date.
+3. Pour une traduction, créer `src/content/blog/en/my-article.md` avec la même `translationKey`.
+4. Passer `draft: false` : l'article apparaît sur `/blog/`, dans le flux RSS et dans le sitemap.
+
+Le blog n'est pas indexé tant qu'aucun article n'est publié.
+
+## SEO
+
+- `canonical`, `hreflang` (FR / EN), Open Graph et données structurées JSON-LD (`Person`, `WebSite`, `BlogPosting`).
+- `sitemap-index.xml` et `robots.txt` générés au build.
+- Image de partage : `public/og.jpg` (régénérer avec `node scripts/generate-og.mjs`).
+- L'URL du site se règle via la variable `SITE_URL` (par défaut `https://portfolio-aplure.pages.dev`).

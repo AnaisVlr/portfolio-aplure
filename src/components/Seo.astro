@@ -1,0 +1,92 @@
+---
+/** Balises SEO : canonical, hreflang, Open Graph, Twitter et données structurées JSON-LD. */
+import { site } from '@/config/site';
+import { defaultLocale, localizePath, locales, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Chemins des versions traduites ; par défaut, la même route dans chaque langue. */
+  alternates?: Partial<Record<Locale, string>>;
+  type?: 'website' | 'article';
+  image?: string;
+  noindex?: boolean;
+  publishedTime?: Date;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  locale,
+  title,
+  description,
+  type = 'website',
+  image = '/og.jpg',
+  noindex = false,
+  publishedTime,
+  jsonLd,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const alternates =
+  Astro.props.alternates ??
+  Object.fromEntries(locales.map((l) => [l, localizePath(path, l)] as const));
+const abs = (p: string) => new URL(p, Astro.site).href;
+const ogLocale = { fr: 'fr_FR', en: 'en_GB' } as const;
+
+const person = {
+  '@type': 'Person',
+  '@id': abs('/#person'),
+  name: site.name,
+  url: abs('/'),
+  email: `mailto:${site.email}`,
+  jobTitle: ['Product owner', 'Product designer', 'Software engineer'],
+  sameAs: [site.linkedin],
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'WebSite',
+      '@id': abs('/#website'),
+      url: abs('/'),
+      name: site.name,
+      inLanguage: locales,
+      author: { '@id': person['@id'] },
+    },
+    ...(jsonLd ? [jsonLd] : []),
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={abs(path)} />
+{noindex && <meta name="robots" content="noindex" />}
+{Object.entries(alternates).map(([lang, href]) => (
+  <link rel="alternate" hreflang={lang} href={abs(href)} />
+))}
+{alternates[defaultLocale] && (
+  <link rel="alternate" hreflang="x-default" href={abs(alternates[defaultLocale])} />
+)}
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${site.name} · Blog`}
+  href={abs(localizePath('/rss.xml', locale))}
+/>
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={abs(path)} />
+<meta property="og:image" content={abs(image)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={ogLocale[locale]} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
