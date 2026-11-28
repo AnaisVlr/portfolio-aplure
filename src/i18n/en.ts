@@ -27,7 +27,7 @@ export const en: Dictionary = {
   footer: {
     tagline: 'I say no to projects that harm the world.',
     taglineEm: 'And yes to plenty of others.',
-    sobriety: 'Lean, accessible website: under 1 MB, AA contrast, dark theme available.',
+    sobriety: 'Lean, accessible website: about 230 KB, AA contrast, dark theme available.',
     linkedin: 'LinkedIn',
     copyright: (year: number) => `© Aplure Studio ${year}`,
   },
@@ -149,7 +149,7 @@ export const en: Dictionary = {
           { key: 'Design', value: 'me' },
           { key: 'Copy', value: 'my ideas and my voice, refined with Claude' },
           { key: 'Code', value: 'co-written with Claude' },
-          { key: 'Weight', value: '< 1 MB' },
+          { key: 'Weight', value: 'about 230 KB' },
         ],
       },
       note: 'The long version is coming in my worksite notes.',
