@@ -1,0 +1,54 @@
+---
+/** Tampon « Aplure Studio · en préparation » : lettres placées une à une sur le cercle. */
+const text = 'APLURE STUDIO · EN PRÉPARATION · ';
+const step = 360 / text.length;
+---
+
+<svg class="stamp" viewBox="0 0 168 168" width="168" height="168" aria-hidden="true">
+  <circle cx="84" cy="84" r="82.75" stroke-width="2.5"></circle>
+  <circle cx="84" cy="84" r="76.5"></circle>
+  <circle cx="84" cy="84" r="52.5"></circle>
+  <g class="stamp__ring">
+    {[...text].map((char, i) => (
+      <text x="84" y="26" transform={`rotate(${(i * step).toFixed(2)} 84 84)`}>
+        {char}
+      </text>
+    ))}
+  </g>
+  <text class="stamp__mark" x="84" y="93">
+    A.
+  </text>
+  <text class="stamp__year" x="85" y="109">
+    2026
+  </text>
+</svg>
+
+<style>
+  .stamp {
+    color: var(--color-rose);
+    rotate: 12deg;
+  }
+
+  circle {
+    fill: none;
+    stroke: currentcolor;
+  }
+
+  text {
+    fill: currentcolor;
+    text-anchor: middle;
+  }
+
+  .stamp__ring {
+    font: 600 11.5px var(--font-sans);
+  }
+
+  .stamp__mark {
+    font: italic 600 40px var(--font-serif);
+  }
+
+  .stamp__year {
+    font: 500 9px var(--font-sans);
+    letter-spacing: 1.8px;
+  }
+</style>

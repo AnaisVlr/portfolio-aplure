@@ -119,3 +119,37 @@ p {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Liste à puces rondes roses (« puce » dans la maquette). */
+.bullets {
+  display: grid;
+  gap: var(--bullets-gap, 16px);
+  padding: 0;
+  list-style: none;
+}
+
+.bullets > li {
+  position: relative;
+  padding-inline-start: 21px;
+}
+
+.bullets > li::before {
+  content: '';
+  position: absolute;
+  top: calc(0.8lh - 7px);
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-rose);
+}
+
+.section {
+  padding-block-end: var(--section-space);
+}
+
+.section__head {
+  display: grid;
+  gap: 16px;
+  margin-block-end: 48px;
+}

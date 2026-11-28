@@ -1,0 +1,160 @@
+---
+import { t, type Locale } from '@/i18n';
+import PhotoCollage from './PhotoCollage.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { offstage } = t(Astro.props.locale).home;
+---
+
+<section class="section container" aria-labelledby="offstage-title">
+  <PhotoCollage class="photo" />
+
+  <div class="text">
+    <h2 id="offstage-title" class="title">
+      {offstage.title}
+    </h2>
+    <p class="intro">{offstage.intro}</p>
+
+    <div class="group">
+      <h3 class="group__title">{offstage.thingsTitle}</h3>
+      <ul class="bullets" role="list">
+        {offstage.things.map((item) => (
+          <li set:html={item} />
+        ))}
+      </ul>
+    </div>
+
+    <p class="hand note">{offstage.note}</p>
+
+    <div class="group">
+      <h3 class="group__title">{offstage.manualTitle}</h3>
+      <ul class="bullets" role="list">
+        {offstage.manual.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="stances" role="list">
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="icon icon--yes">
+          <path d="M5 12.5 9.5 17 19 7.5"></path>
+        </svg>
+        <span set:html={offstage.yes} />
+      </li>
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="icon icon--no">
+          <path d="M7 7l10 10M17 7 7 17"></path>
+        </svg>
+        <span set:html={offstage.no} />
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .photo {
+    --w: 327;
+    --h: 404;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .intro {
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .group__title {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+  }
+
+  .bullets :global(strong) {
+    font-weight: 600;
+  }
+
+  .note {
+    --tilt: 1.5deg;
+
+    font-weight: 400;
+    color: var(--color-rose);
+  }
+
+  .stances {
+    display: grid;
+    gap: 12px;
+  }
+
+  .stances li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .stances :global(strong) {
+    font-weight: 600;
+  }
+
+  .icon {
+    flex: none;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon--yes {
+    stroke: var(--color-green);
+  }
+
+  .icon--no {
+    stroke: var(--color-rose);
+  }
+
+  @media (width >= 40rem) {
+    .photo {
+      --w: 416;
+      --h: 556;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .section {
+      flex-direction: row;
+      gap: 80px;
+      align-items: flex-start;
+    }
+
+    .photo {
+      --collage-offset: 28px;
+      --w: 420;
+      --h: 560;
+
+      flex: 0 0 420px;
+    }
+
+    .text {
+      flex: 1;
+    }
+  }
+</style>
