@@ -26,7 +26,7 @@ export const fr = {
   footer: {
     tagline: 'Je dis non aux projets qui abîment le monde.',
     taglineEm: "Et oui à plein d'autres.",
-    sobriety: 'Site sobre et accessible : moins de 1 Mo, contrastes AA, thème sombre disponible.',
+    sobriety: 'Site sobre et accessible : environ 230 Ko, contrastes AA, thème sombre disponible.',
     linkedin: 'LinkedIn',
     copyright: (year: number) => `© Aplure Studio ${year}`,
   },
@@ -157,7 +157,7 @@ export const fr = {
           { key: 'Design', value: 'moi' },
           { key: 'Textes', value: 'mes idées et ma voix, travaillés avec Claude' },
           { key: 'Code', value: 'co-écrit avec Claude' },
-          { key: 'Poids', value: '< 1 Mo' },
+          { key: 'Poids', value: 'environ 230 Ko' },
         ],
       },
       note: 'La version longue arrive dans mes notes de chantier.',
