@@ -1,10 +1,14 @@
 ---
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import Seo from '@/components/Seo.astro';
 import { localizePath, t, type Locale } from '@/i18n';
 import '@/styles/global.css';
+import type { ComponentProps } from 'astro/types';
 
-interface Props {
+type SeoProps = Omit<ComponentProps<typeof Seo>, 'title' | 'description' | 'locale'>;
+
+interface Props extends SeoProps {
   locale: Locale;
   title?: string;
   description?: string;
@@ -12,7 +16,7 @@ interface Props {
   grid?: boolean;
 }
 
-const { locale, title, description, grid = false } = Astro.props;
+const { locale, title, description, grid = false, ...seo } = Astro.props;
 const { meta, a11y } = t(locale);
 const homeHref = localizePath('/', locale);
 ---
@@ -22,8 +26,12 @@ const homeHref = localizePath('/', locale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ?? meta.title}</title>
-    <meta name="description" content={description ?? meta.description} />
+    <Seo
+      locale={locale}
+      title={title ?? meta.title}
+      description={description ?? meta.description}
+      {...seo}
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
