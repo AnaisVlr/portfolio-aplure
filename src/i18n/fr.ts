@@ -8,10 +8,11 @@ export const fr = {
   a11y: {
     skipLink: 'Aller au contenu',
     home: 'Anaïs Velcker, accueil',
-    themeDark: 'Activer le thème sombre',
-    themeLight: 'Activer le thème clair',
+    themeDark: 'Passer en thème sombre',
+    themeLight: 'Passer en thème clair',
     newTab: '(nouvel onglet)',
     switchLang: 'English version',
+    currentLang: 'Langue actuelle :',
   },
   header: { cta: 'On en parle ?' },
   blog: {
