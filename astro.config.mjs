@@ -3,8 +3,8 @@ import { readdirSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-// URL publique du site : à remplacer par le nom de domaine définitif.
-const site = process.env.SITE_URL ?? 'https://portfolio-aplure.pages.dev';
+// URL publique du site (canonical, hreflang, sitemap, Open Graph). Surchargeable via SITE_URL.
+const site = process.env.SITE_URL ?? 'https://aplure-studio.com';
 
 // Vrai dès qu'un article publié (hors modèles « _ ») existe.
 const hasPosts = readdirSync('src/content/blog', { recursive: true }).some((file) =>
