@@ -1,9 +1,11 @@
 /*
  * Design tokens issus de la maquette Figma.
- * `.inverse` inverse la palette (bloc contact) quel que soit le thème actif.
+ * `.inverse` inverse la palette (bloc contact) quel que soit le thème actif ;
+ * `.always-light` garde la palette claire même en thème sombre.
  */
 :root,
-[data-theme='dark'] .inverse {
+[data-theme='dark'] .inverse,
+.always-light {
   --color-bg: #f6f2ea;
   --color-text: #0b1d51;
   --color-text-soft: rgb(11 29 81 / 78%);
