@@ -1,5 +1,5 @@
 ---
-/** Lien vers la même page dans l'autre langue. */
+/** Sélecteur de langue « FR · EN » : langue active soulignée, lien vers l'autre langue. */
 import { localizePath, otherLocale, t, type Locale } from '@/i18n';
 
 interface Props {
@@ -7,31 +7,62 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const { a11y } = t(locale);
 const target = otherLocale(locale);
 const href = localizePath(Astro.url.pathname, target);
 ---
 
-<a class="lang" href={href} hreflang={target} lang={target}>
-  {target.toUpperCase()}
-  <span class="visually-hidden"> – {t(locale).a11y.switchLang}</span>
-</a>
+<p class="lang">
+  <span class="lang__active">
+    <span class="visually-hidden">{a11y.currentLang} </span>
+    {locale.toUpperCase()}
+  </span>
+  <span class="lang__sep" aria-hidden="true">
+    ·
+  </span>
+  <a class="lang__link" href={href} hreflang={target} lang={target}>
+    {target.toUpperCase()}
+    <span class="visually-hidden"> – {a11y.switchLang}</span>
+  </a>
+</p>
 
 <style>
   .lang {
-    display: inline-grid;
-    place-items: center;
-    min-width: 44px;
-    height: 44px;
-    padding-inline: 8px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
+    display: flex;
+    gap: 6px;
+    align-items: center;
     font-size: var(--text-small);
+    line-height: normal;
+  }
+
+  .lang__active {
     font-weight: 600;
-    letter-spacing: 0.04em;
+    text-decoration: underline;
+  }
+
+  .lang__sep,
+  .lang__link {
+    color: var(--color-text-soft);
+  }
+
+  /* Zone cliquable agrandie (≥ 24 px) sans changer le rendu. */
+  .lang__link {
+    margin: -10px -6px;
+    padding: 10px 6px;
+    font-weight: 500;
     text-decoration: none;
   }
 
-  .lang:hover {
-    background: var(--color-surface);
+  .lang__link:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  /* Mobile : seulement l'autre langue. */
+  @media (width < 40rem) {
+    .lang__active,
+    .lang__sep {
+      display: none;
+    }
   }
 </style>

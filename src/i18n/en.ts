@@ -13,6 +13,7 @@ export const en: Dictionary = {
     themeLight: 'Switch to light theme',
     newTab: '(new tab)',
     switchLang: 'Version française',
+    currentLang: 'Current language:',
   },
   header: { cta: "Let's talk?" },
   blog: {
