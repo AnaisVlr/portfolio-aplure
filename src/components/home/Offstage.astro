@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from '@/i18n';
+import escalade from '@/assets/escalade.png';
 import PhotoCollage from './PhotoCollage.astro';
 
 interface Props {
@@ -10,7 +11,7 @@ const { offstage } = t(Astro.props.locale).home;
 ---
 
 <section class="section container" aria-labelledby="offstage-title">
-  <PhotoCollage class="photo" />
+  <PhotoCollage class="photo" photo={escalade} alt={offstage.photoAlt} />
 
   <div class="text">
     <h2 id="offstage-title" class="title">
@@ -64,7 +65,7 @@ const { offstage } = t(Astro.props.locale).home;
 
   .photo {
     --w: 327;
-    --h: 404;
+    --h: 360;
   }
 
   .text {

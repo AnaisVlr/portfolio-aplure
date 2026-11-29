@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import Button from '@/components/Button.astro';
-import eucalyptus from '@/assets/eucalyptus.png';
+import portrait from '@/assets/portrait.png';
 import { t, type Locale } from '@/i18n';
 import PhotoCollage from './PhotoCollage.astro';
 import Stamp from './Stamp.astro';
@@ -32,19 +31,10 @@ const { hero } = home;
     </Button>
   </div>
 
-  <PhotoCollage class="hero__collage">
+  <PhotoCollage class="hero__collage" photo={portrait} alt={hero.photoAlt} priority>
     <div class="hero__stamp">
-      <Stamp />
+      <Stamp locale={Astro.props.locale} />
     </div>
-    <Image
-      class="hero__eucalyptus"
-      src={eucalyptus}
-      alt=""
-      widths={[320, 480, 640, 960]}
-      sizes="(width < 40rem) 300px, 480px"
-      loading="eager"
-      fetchpriority="high"
-    />
   </PhotoCollage>
 </section>
 
@@ -89,35 +79,23 @@ const { hero } = home;
     width: 100%;
   }
 
-  /* Décorations positionnées par leur centre, en % du collage (valeurs mobiles de la maquette). */
+  /* Tampon positionné par son centre, en % du collage (valeurs mobiles de la maquette). */
   .hero__collage {
     --w: 327;
     --h: 380;
   }
 
-  .hero__stamp,
-  .hero__collage :global(.hero__eucalyptus) {
+  .hero__stamp {
     position: absolute;
     translate: -50% -50%;
     pointer-events: none;
-  }
-
-  .hero__stamp {
-    top: 81%;
-    left: 16.7%;
+    top: 93.6%;
+    left: 85.8%;
     width: 37%;
   }
 
   .hero__stamp :global(svg) {
     width: 100%;
-  }
-
-  .hero__collage :global(.hero__eucalyptus) {
-    top: 11.3%;
-    left: 68.2%;
-    width: 91.7%;
-    max-width: none;
-    rotate: 9deg;
   }
 
   @media (width >= 40rem) {
@@ -152,15 +130,9 @@ const { hero } = home;
     }
 
     .hero__stamp {
-      top: 87.3%;
-      left: -4.2%;
+      top: 97.1%;
+      left: -3.4%;
       width: 36.8%;
-    }
-
-    .hero__collage :global(.hero__eucalyptus) {
-      top: 3.9%;
-      left: 79.2%;
-      width: 105.3%;
     }
   }
 </style>
