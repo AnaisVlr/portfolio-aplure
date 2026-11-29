@@ -73,8 +73,11 @@ const { hats } = t(Astro.props.locale).home;
   .note {
     --tilt: 3deg;
 
-    margin-block-start: 24px;
+    max-width: 280px;
+    margin: 24px 0 0 auto;
     color: var(--color-violet);
+    text-align: end;
+    transform-origin: right center;
   }
 
   @media (width >= 48rem) {
@@ -88,8 +91,7 @@ const { hats } = t(Astro.props.locale).home;
     }
 
     .note {
-      text-align: end;
-      transform-origin: right center;
+      max-width: none;
     }
   }
 

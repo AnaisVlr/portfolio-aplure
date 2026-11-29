@@ -12,7 +12,9 @@ const { footer, a11y } = t(Astro.props.locale);
 <footer class="site-footer">
   <div class="container">
     <p class="tagline">
-      {footer.tagline} <em>{footer.taglineEm}</em>
+      {footer.tagline}
+      <br />
+      <em>{footer.taglineEm}</em>
     </p>
     <div class="bottom">
       <p class="soft">{footer.sobriety}</p>
@@ -38,9 +40,11 @@ const { footer, a11y } = t(Astro.props.locale);
     border-top: 1px solid var(--color-line);
   }
 
+  /* Mobile : tout est centré, liens empilés (maquette). */
   .container {
     display: grid;
     gap: 16px;
+    text-align: center;
   }
 
   .tagline {
@@ -67,8 +71,9 @@ const { footer, a11y } = t(Astro.props.locale);
 
   .links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
   }
 
   @media (width >= 60rem) {
@@ -78,6 +83,12 @@ const { footer, a11y } = t(Astro.props.locale);
 
     .container {
       gap: 24px;
+      text-align: start;
+    }
+
+    .links {
+      flex-direction: row;
+      gap: 20px;
     }
 
     .bottom {
