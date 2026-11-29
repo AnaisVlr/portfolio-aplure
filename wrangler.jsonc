@@ -1,0 +1,9 @@
+// Configuration Cloudflare Workers (fichiers statiques générés par Astro dans dist/).
+// `name` doit correspondre au nom du Worker dans Cloudflare.
+{
+  "name": "portfolio-aplure",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" },
+  // Requis par `wrangler preview` pour les aperçus des branches et des PR.
+  "previews": {},
+}
