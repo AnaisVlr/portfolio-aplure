@@ -39,9 +39,9 @@ Le blog n'est pas indexé tant qu'aucun article n'est publié.
 - Image de partage : `public/og.jpg` (régénérer avec `node scripts/generate-og.mjs`).
 - L'URL du site se règle via la variable `SITE_URL` (par défaut `https://aplure-studio.com`).
 
-## Déploiement (Cloudflare Pages)
+## Déploiement (Cloudflare Workers)
 
-1. Sur [dash.cloudflare.com](https://dash.cloudflare.com) : **Workers & Pages → Create → Pages → Connect to Git**, choisir ce dépôt.
+1. Sur [dash.cloudflare.com](https://dash.cloudflare.com) : **Workers & Pages → Create → Import a repository**, choisir ce dépôt. La configuration (nom du Worker, dossier `dist`, aperçus) est dans `wrangler.jsonc`.
 2. Réglages de build : framework **Astro**, commande `npm run build`, dossier `dist`, variable `NODE_VERSION=22`.
 3. Chaque merge sur `main` est déployé ; chaque PR reçoit une URL d'aperçu.
 4. Nom de domaine : **Custom domains → Set up a domain**. Le domaine `aplure-studio.com` est la valeur par défaut de `SITE_URL` (voir `astro.config.mjs`).
