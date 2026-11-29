@@ -11,15 +11,24 @@ interface Props extends HTMLAttributes<'div'> {
   photo?: ImageMetadata;
   alt?: string;
   priority?: boolean;
+  /** Photo détourée : le cadre garde son fond clair en thème sombre (maquette). */
+  cutout?: boolean;
 }
 
 // `rest` transmet l'attribut de portée CSS du parent (styles ciblant la classe passée).
-const { photo, alt = '', priority = false, class: className, ...rest } = Astro.props;
+const {
+  photo,
+  alt = '',
+  priority = false,
+  cutout = false,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
 
 <div class:list={['collage', className]} {...rest}>
   <div class="collage__shadow" aria-hidden="true"></div>
-  <div class="collage__frame">
+  <div class:list={['collage__frame', { 'always-light': cutout }]}>
     {photo && (
       <Picture
         src={photo}
