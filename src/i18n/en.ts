@@ -37,6 +37,7 @@ export const en: Dictionary = {
       lines: ['I listen', 'I translate', 'I build'],
       lead: 'Product owner, product designer and software engineer, I turn fuzzy needs into digital tools that are useful to people and light on the planet.',
       cta: "Let's talk?",
+      photoAlt: 'Portrait of Anaïs Velcker, smiling',
     },
     hats: {
       title: ['Three hats,', 'one single person.'],
@@ -156,6 +157,7 @@ export const en: Dictionary = {
     },
     offstage: {
       title: 'Off the map.',
+      photoAlt: 'Anaïs climbing a rock face',
       intro:
         'People who know me say: determined, curious, creative, caring. People who work with me add: rigorous, committed, enterprising, spontaneous.',
       thingsTitle: "3 things my CV doesn't say",

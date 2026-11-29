@@ -1,30 +1,36 @@
 ---
 /**
- * Cadre photo décalé de la maquette. Dimensions (cadre + décalage) via --w et --h, sans unité. Sans photo, le cadre reste vide (décoratif).
- * Les décorations (tampon, eucalyptus) passent par le slot.
+ * Cadre photo décalé de la maquette. Dimensions (cadre + décalage) via --w et --h, sans unité.
+ * Les décorations (tampon) passent par le slot ; `priority` charge la photo en premier (LCP).
  */
 import type { HTMLAttributes } from 'astro/types';
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 
 interface Props extends HTMLAttributes<'div'> {
   photo?: ImageMetadata;
   alt?: string;
+  priority?: boolean;
 }
 
 // `rest` transmet l'attribut de portée CSS du parent (styles ciblant la classe passée).
-const { photo, alt = '', class: className, ...rest } = Astro.props;
+const { photo, alt = '', priority = false, class: className, ...rest } = Astro.props;
 ---
 
 <div class:list={['collage', className]} {...rest}>
   <div class="collage__shadow" aria-hidden="true"></div>
   <div class="collage__frame">
     {photo && (
-      <Image
+      <Picture
         src={photo}
+        formats={['avif', 'webp']}
+        quality={45}
+        fallbackFormat="webp"
         alt={alt}
-        widths={[320, 480, 640, 900]}
-        sizes="(width < 72rem) 80vw, 424px"
+        widths={[320, 480, 640, 848]}
+        sizes="(width < 40rem) 303px, 424px"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
       />
     )}
   </div>
@@ -62,8 +68,11 @@ const { photo, alt = '', class: className, ...rest } = Astro.props;
   }
 
   .collage__frame :global(img) {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    max-width: none;
+    height: calc(100% + 4px);
     object-fit: cover;
   }
 

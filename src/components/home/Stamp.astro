@@ -1,6 +1,16 @@
 ---
 /** Tampon « Aplure Studio · en préparation » : lettres placées une à une sur le cercle. */
-const text = 'APLURE STUDIO · EN PRÉPARATION · ';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const texts: Record<Locale, string> = {
+  fr: 'APLURE STUDIO · EN PRÉPARATION · ',
+  en: 'APLURE STUDIO · IN THE MAKING · ',
+};
+const text = texts[Astro.props.locale];
 const step = 360 / text.length;
 ---
 

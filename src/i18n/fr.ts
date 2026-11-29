@@ -36,6 +36,7 @@ export const fr = {
       lines: ["J'écoute", 'Je traduis', 'Je construis'],
       lead: 'Product owner, product designer et ingénieure informatique, je transforme des besoins flous en outils numériques utiles aux gens et sobres pour la planète.',
       cta: 'On en parle ?',
+      photoAlt: "Portrait d'Anaïs Velcker, souriante",
     },
     hats: {
       title: ['Trois casquettes,', 'une seule personne.'],
@@ -164,6 +165,7 @@ export const fr = {
     },
     offstage: {
       title: 'Hors plan.',
+      photoAlt: 'Anaïs en train de grimper une falaise',
       intro:
         'Ceux qui me connaissent disent : déterminée, curieuse, créative, bienveillante. Ceux qui bossent avec moi ajoutent : rigoureuse, impliquée, entreprenante, spontanée.',
       thingsTitle: '3 choses que mon CV ne dit pas',
