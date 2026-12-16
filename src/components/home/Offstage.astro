@@ -11,26 +11,30 @@ const { offstage } = t(Astro.props.locale).home;
 ---
 
 <section class="section container" aria-labelledby="offstage-title">
-  <PhotoCollage class="photo" photo={escalade} alt={offstage.photoAlt} />
+  <div class="main">
+    <PhotoCollage class="photo" photo={escalade} alt={offstage.photoAlt} />
 
-  <div class="text">
-    <h2 id="offstage-title" class="title">
-      {offstage.title}
-    </h2>
-    <p class="intro">{offstage.intro}</p>
+    <div class="text">
+      <h2 id="offstage-title" class="title">
+        {offstage.title}
+      </h2>
+      <p class="intro">{offstage.intro}</p>
 
-    <div class="group">
-      <h3 class="group__title">{offstage.thingsTitle}</h3>
-      <ul class="bullets" role="list">
-        {offstage.things.map((item) => (
-          <li set:html={item} />
-        ))}
-      </ul>
+      <div class="group">
+        <h3 class="group__title">{offstage.thingsTitle}</h3>
+        <ol class="things" role="list">
+          {offstage.things.map((item) => (
+            <li class="thing">
+              <span set:html={item} />
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
+  </div>
 
-    <p class="hand note">{offstage.note}</p>
-
-    <div class="group">
+  <div class="more">
+    <div class="more__col group">
       <h3 class="group__title">{offstage.manualTitle}</h3>
       <ul class="bullets" role="list">
         {offstage.manual.map((item) => (
@@ -39,7 +43,7 @@ const { offstage } = t(Astro.props.locale).home;
       </ul>
     </div>
 
-    <ul class="stances" role="list">
+    <ul class="more__col stances" role="list">
       <li>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="icon icon--yes">
           <path d="M5 12.5 9.5 17 19 7.5"></path>
@@ -53,11 +57,21 @@ const { offstage } = t(Astro.props.locale).home;
         <span set:html={offstage.no} />
       </li>
     </ul>
+
+    <div class="more__col">
+      <p class="hand note">{offstage.note}</p>
+    </div>
   </div>
 </section>
 
 <style>
   .section {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .main {
     display: flex;
     flex-direction: column;
     gap: 48px;
@@ -76,13 +90,56 @@ const { offstage } = t(Astro.props.locale).home;
 
   .intro {
     font-size: var(--text-lead);
+  }
+
+  /* Les 3 choses : numérotées en grand chiffre violet (maquette v3). */
+  .things {
+    display: grid;
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+    counter-reset: thing;
+  }
+
+  .thing {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 20px;
+    align-items: start;
+    counter-increment: thing;
+  }
+
+  .thing::before {
+    content: counter(thing);
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    color: var(--color-violet);
+  }
+
+  .thing :global(strong) {
     font-weight: 600;
+  }
+
+  .more {
+    display: grid;
+    gap: 24px;
+  }
+
+  .more__col {
+    padding-block-start: 24px;
+    border-top: 1px solid var(--color-line);
   }
 
   .group {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
+  }
+
+  .more__col.group {
+    gap: 16px;
   }
 
   .group__title {
@@ -90,19 +147,17 @@ const { offstage } = t(Astro.props.locale).home;
     line-height: 1.3;
   }
 
-  .bullets :global(strong) {
-    font-weight: 600;
-  }
-
   .note {
     --tilt: 1.5deg;
 
     font-weight: 400;
     color: var(--color-rose);
+    transform-origin: center;
   }
 
   .stances {
     display: grid;
+    align-content: start;
     gap: 12px;
   }
 
@@ -139,11 +194,22 @@ const { offstage } = t(Astro.props.locale).home;
     }
   }
 
+  @media (width >= 48rem) {
+    .more {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+  }
+
   @media (width >= 64rem) {
     .section {
+      gap: 72px;
+    }
+
+    .main {
       flex-direction: row;
       gap: 80px;
-      align-items: flex-start;
+      align-items: center;
     }
 
     .photo {
