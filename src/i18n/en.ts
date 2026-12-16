@@ -118,14 +118,15 @@ export const en: Dictionary = {
       ],
     },
     ai: {
-      title: "Yes, I use AI. <em>Here's how.</em>",
+      title: "Yes, I use AI. Here's how.",
       intro:
         "I work with Claude, connected to my Figma. Not to think for me: to move faster on what doesn't need judgement, and finally finish what I never had time for.",
       exampleTitle: 'A concrete example',
       example:
         "My design system needed proper documentation. I decided what to document and how; Claude helped me format it and cover all the fiddly, precise edge cases I'd been putting off for months.",
-      columns: [
+      steps: [
         {
+          who: 'AI',
           title: 'What I hand over',
           items: [
             'Formatting and documentation',
@@ -134,22 +135,24 @@ export const en: Dictionary = {
           ],
         },
         {
+          who: 'Me',
           title: 'What I keep',
           items: ['Listening to your users', 'Decisions and trade-offs', 'Final sign-off'],
         },
         {
+          who: 'You',
           title: 'What you get',
           items: ['More time for what really matters', 'Shorter timelines', 'A fairer price'],
         },
-        {
-          title: 'My rules',
-          items: [
-            'I always tell you where AI is involved',
-            'No confidential data without your consent',
-            "I only use it when it's worth the cost, environmental cost included",
-          ],
-        },
       ],
+      rules: {
+        title: 'My rules:',
+        items: [
+          'I always tell you where AI is involved',
+          'No confidential data without your consent',
+          "I only use it when it's worth the cost, environmental cost included",
+        ],
+      },
       label: {
         title: 'Transparency label',
         subtitle: 'for this site',

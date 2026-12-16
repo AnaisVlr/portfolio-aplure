@@ -120,14 +120,15 @@ export const fr = {
       ],
     },
     ai: {
-      title: "Oui, j'utilise l'IA. <em>Voilà comment.</em>",
+      title: "Oui, j'utilise l'IA. Voilà comment.",
       intro:
         "Je travaille avec Claude, branché à mon Figma. Pas pour penser à ma place : pour aller plus vite sur ce qui ne demande pas de jugement, et finir enfin ce que je n'avais jamais le temps de faire.",
       exampleTitle: 'Un exemple concret',
       example:
         "Mon design system avait besoin d'une vraie documentation. J'ai décidé quoi documenter et comment ; Claude m'a aidée à la mettre en forme et à couvrir tous les cas particuliers, précis et pénibles, que je repoussais depuis des mois.",
-      columns: [
+      steps: [
         {
+          who: "L'IA",
           title: 'Je lui confie',
           items: [
             'La mise en forme et la documentation',
@@ -136,6 +137,7 @@ export const fr = {
           ],
         },
         {
+          who: 'Moi',
           title: 'Je garde pour moi',
           items: [
             "L'écoute de tes utilisateurs",
@@ -144,6 +146,7 @@ export const fr = {
           ],
         },
         {
+          who: 'Toi',
           title: 'Ce que tu y gagnes',
           items: [
             'Plus de temps sur ce qui compte vraiment',
@@ -151,15 +154,15 @@ export const fr = {
             'Un prix plus juste',
           ],
         },
-        {
-          title: 'Mes règles',
-          items: [
-            "Je te dis toujours où l'IA intervient",
-            'Aucune donnée confidentielle sans ton accord',
-            "Je m'en sers quand elle vaut son coût, écologique compris",
-          ],
-        },
       ],
+      rules: {
+        title: 'Mes règles :',
+        items: [
+          "Je te dis toujours où l'IA intervient",
+          'Aucune donnée confidentielle sans ton accord',
+          "Je m'en sers quand elle vaut son coût, écologique compris",
+        ],
+      },
       label: {
         title: 'Fiche transparence',
         subtitle: 'de ce site',
