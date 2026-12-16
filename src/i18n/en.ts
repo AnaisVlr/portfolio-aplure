@@ -15,7 +15,14 @@ export const en: Dictionary = {
     switchLang: 'Version française',
     currentLang: 'Current language:',
   },
-  header: { cta: "Let's talk" },
+  header: {
+    cta: "Let's talk",
+    navLabel: 'Main navigation',
+    nav: [
+      { label: 'Home', path: '/' },
+      { label: 'Blog', path: '/blog/' },
+    ],
+  },
   blog: {
     title: 'Worksite notes',
     description:
