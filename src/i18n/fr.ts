@@ -14,7 +14,15 @@ export const fr = {
     switchLang: 'English version',
     currentLang: 'Langue actuelle :',
   },
-  header: { cta: 'On en parle ?' },
+  header: {
+    cta: 'On en parle ?',
+    navLabel: 'Navigation principale',
+    // La page Parcours rejoindra ce menu quand elle sera en ligne.
+    nav: [
+      { label: 'Accueil', path: '/' },
+      { label: 'Blog', path: '/blog/' },
+    ],
+  },
   blog: {
     title: 'Notes de chantier',
     description:
