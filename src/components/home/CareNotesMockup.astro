@@ -1,0 +1,251 @@
+---
+/**
+ * Maquette du projet ERIOS (fausses données), dessinée en SVG pour rester nette,
+ * légère et suivre le thème. Purement décorative : le texte de la tuile la décrit.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const summary = [
+  ['12 MARS', 'Note infirmière'],
+  ['11 MARS', 'Visite du cardiologue'],
+  ['10 MARS', 'Séance de kiné'],
+  ['9 MARS', 'Transmission de nuit'],
+  ['8 MARS', 'Bilan sanguin'],
+  ['6 MARS', 'Note diététique'],
+];
+
+const notes = [
+  {
+    y: 58.93,
+    title: 'Note infirmière',
+    date: '12 mars, 8 h',
+    lines: [
+      'Nuit calme. Mange peu ce matin, se dit fatiguée. Tension',
+      "13/8. À surveiller : l'hydratation.",
+    ],
+  },
+  {
+    y: 107.24,
+    title: 'Visite du cardiologue',
+    date: '11 mars, 10 h',
+    lines: [
+      'Essoufflement en baisse depuis lundi. On garde le',
+      'traitement, nouveau contrôle jeudi.',
+    ],
+    active: true,
+  },
+  {
+    y: 155.55,
+    title: 'Séance de kiné',
+    date: '10 mars, 15 h',
+    lines: [
+      'Marche dans le couloir avec aide, 2 allers-retours. Motivée,',
+      'mais vite essoufflée.',
+    ],
+  },
+];
+
+const answer = [
+  'Patiente de 78 ans, hospitalisée',
+  'pour insuffisance cardiaque.',
+  'Essoufflement en baisse ;',
+  'hydratation et appétit à',
+  'surveiller.',
+];
+
+const steps = [100.97, 286.47, 389.86];
+---
+
+<svg
+  class:list={['mockup', className]}
+  viewBox="0 0 400 242"
+  width="400"
+  height="242"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="frame" x="0.24" y="0.24" width="399.52" height="241.3" rx="3.87"></rect>
+
+  <!-- Bandeau patient -->
+  <rect class="panel" x="9.18" y="9.18" width="380.68" height="21.26" rx="2.9"></rect>
+  <text class="strong" x="16.43" y="21.3" font-size="5.8">
+    Mme Jeanne Martin · 78 ans · Cardiologie, chambre 214
+  </text>
+  <text class="soft" x="317.88" y="21.2" font-size="5.31">
+    Séjour du 3 au 12 mars
+  </text>
+
+  <!-- Sommaire -->
+  <rect class="panel" x="9.18" y="38.16" width="91.79" height="193.24" rx="2.9"></rect>
+  <text class="strong" x="15.46" y="50.24" font-size="5.8">
+    Sommaire
+  </text>
+  <rect class="outline" x="15.46" y="57" width="78.26" height="12.56" rx="6.28"></rect>
+  <rect class="ink" x="15.94" y="57.48" width="38.16" height="11.6" rx="5.31"></rect>
+  <text class="on-ink medium" x="24.64" y="64.9" font-size="4.83">
+    Par date
+  </text>
+  <text class="soft medium" x="63.29" y="64.9" font-size="4.83">
+    Par type
+  </text>
+  <rect class="surface" x="13.53" y="95.65" width="82.13" height="18.36" rx="1.93"></rect>
+  {summary.map(([date, title], i) => (
+    <g>
+      <text class="soft medium" x="16.43" y={81.64 + i * 21.26} font-size="4.35">
+        {date}
+      </text>
+      <text
+        class={i === 1 ? 'accent strong' : undefined}
+        x="16.43"
+        y={88.88 + i * 21.26}
+        font-size="5.31"
+      >
+        {title}
+      </text>
+    </g>
+  ))}
+
+  <!-- Notes du séjour -->
+  <rect class="panel" x="106.76" y="38.16" width="179.71" height="193.24" rx="2.9"></rect>
+  <text class="strong" x="114.01" y="50.24" font-size="5.8">
+    Notes du séjour
+  </text>
+  {notes.map((note) => (
+    <g>
+      <rect
+        class={note.active ? 'panel panel--active' : 'panel'}
+        x="114.01"
+        y={note.y}
+        width="164.25"
+        height="42.51"
+        rx="2.9"
+      />
+      {note.active && <rect class="ink" x="113.65" y={note.y} width="1.45" height="42.51" />}
+      <text class="strong" x="120.29" y={note.y + 10.62} font-size="5.31">
+        {note.title}
+      </text>
+      <text class="soft" x="234.3" y={note.y + 10.63} font-size="4.83">
+        {note.date}
+      </text>
+      {note.lines.map((line, i) => (
+        <text x="120.29" y={note.y + 20.29 + i * 6.43} font-size="5.31">
+          {line}
+        </text>
+      ))}
+    </g>
+  ))}
+  <rect class="dashed" x="114.01" y="205.79" width="164.25" height="17.39" rx="2.9"></rect>
+  <text class="soft medium" x="120.29" y="215.93" font-size="5.31">
+    + Nouvelle note
+  </text>
+
+  <!-- Assistant IA -->
+  <rect class="panel" x="292.27" y="38.16" width="97.59" height="193.24" rx="2.9"></rect>
+  <text class="strong" x="298.55" y="50.24" font-size="5.8">
+    Assistant IA
+  </text>
+  <rect class="chip" x="298.55" y="57" width="56" height="10.7" rx="5.35"></rect>
+  <text class="accent medium" x="303.38" y="63.9" font-size="4.83">
+    Synthèse en 2 lignes
+  </text>
+  <rect class="chip" x="298.55" y="71.49" width="33" height="10.7" rx="5.35"></rect>
+  <text class="accent medium" x="303.38" y="78.39" font-size="4.83">
+    Vulgariser
+  </text>
+  <rect class="surface" x="310.14" y="90.82" width="72.46" height="14.49" rx="3.87"></rect>
+  <text x="314.97" y="99.5" font-size="4.83">
+    Synthèse en 2 lignes
+  </text>
+  <rect class="panel" x="298.55" y="110.14" width="84.06" height="46.38" rx="3.87"></rect>
+  {answer.map((line, i) => (
+    <text x="302.9" y={118.83 + i * 5.85} font-size="4.83">
+      {line}
+    </text>
+  ))}
+  <rect class="panel" x="298.55" y="205.79" width="84.06" height="17.39" rx="8.7"></rect>
+  <text class="soft" x="304.83" y="215.45" font-size="4.83">
+    Pose une question…
+  </text>
+
+  <!-- Repères numérotés -->
+  {steps.map((cx, i) => (
+    <g>
+      <circle class="ink" cx={cx} cy="40.09" r="6.76" />
+      <text class="on-ink strong" x={cx} y="42.2" font-size="5.8" text-anchor="middle">
+        {i + 1}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .mockup {
+    font-family: var(--font-sans);
+    fill: var(--color-text);
+  }
+
+  .frame {
+    fill: var(--color-surface);
+    stroke: var(--color-line);
+    stroke-width: 0.48;
+  }
+
+  .panel {
+    fill: var(--color-bg);
+    stroke: var(--color-line);
+    stroke-width: 0.48;
+  }
+
+  .panel--active {
+    stroke: var(--color-text);
+    stroke-width: 0.73;
+  }
+
+  .outline,
+  .chip,
+  .dashed {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 0.48;
+  }
+
+  .chip {
+    stroke: var(--color-text);
+  }
+
+  .dashed {
+    stroke-dasharray: 2 1.5;
+  }
+
+  .surface {
+    fill: var(--color-surface);
+  }
+
+  .ink {
+    fill: var(--color-text);
+  }
+
+  .soft {
+    fill: var(--color-text-soft);
+  }
+
+  .accent {
+    fill: var(--color-rose);
+  }
+
+  .on-ink {
+    fill: var(--color-bg);
+  }
+
+  .medium {
+    font-weight: 500;
+  }
+
+  .strong {
+    font-weight: 600;
+  }
+</style>

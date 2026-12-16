@@ -80,46 +80,42 @@ export const en: Dictionary = {
       title: 'Young, yes. <em>Beginner, no.</em>',
       lead: 'Not many years on the clock, but real projects already.',
       current: {
-        label: 'Right now · SaaS company',
-        since: 'Since 2024',
-        title: 'Product designer and front-end engineer, now product owner too',
-        text: "I joined half design, half dev. I quickly realised you can't design a product well if you don't know its users. So I made my place on the product side, and today I also wear the product owner hat.",
-        scale: 'Before → after',
-        before: 'Before',
-        after: 'After',
-        rows: [
+        label: 'Right now · Product designer, front-end engineer and product owner · SaaS company',
+        title: 'When I arrived, there was no designer. Today, design is part of the process.',
+        text: 'I joined half design, half dev, and made my place on the product side too. We now design before we code.',
+        figures: [
+          { value: '20', label: 'components in the design system, from Figma to code' },
+          { value: '4', label: 'applications using it' },
           {
-            before: 'No designer',
-            after: '<strong>Design built into the process</strong>: we design before we code',
-          },
-          {
-            before: '1 application',
-            after: '<strong>1 design system</strong> of about 20 components, from Figma to code',
-          },
-          { before: null, after: 'Used across <strong>4 applications</strong>' },
-          {
-            before: null,
-            after:
-              'Devs spend <strong>half as much time</strong> on the UI, and no longer write CSS',
+            value: '÷2',
+            valueLabel: 'Halved:',
+            label: 'time devs spend on the UI',
           },
         ],
+        hatsLabel: 'three hats:',
+        hats: ['Design', 'Front end', 'Product'],
       },
-      alsoTitle: 'Also on the drawing board',
-      also: [
+      erios: {
+        label: 'UX/UI Designer · ERIOS · 2023 → 2024',
+        note: 'from paper to prototype',
+        title: "Making room for care teams' stories",
+        text: [
+          'Montpellier University Hospital × Dedalus × University of Montpellier.',
+          'A medical notes tool with built-in AI.',
+        ],
+      },
+      more: [
         {
-          title: 'Health · ERIOS project',
-          text: 'With Montpellier University Hospital, Dedalus and the University of Montpellier: designing an AI chatbot built into the patient record, to help care teams find the information they need faster.',
+          label: 'Agriculture · Bali · 2023',
+          title: 'Full-stack developer',
+          text: 'An app that brings farmers and the government together in one place, to make ordering and shipping fertiliser simpler.',
         },
         {
-          title: 'Agriculture · Bali',
-          text: 'A full-stack web app that brings farmers and the government together in one place, to make ordering and shipping fertiliser simpler.',
-        },
-        {
-          title: "National winner, Nuit de l'Info 2022",
+          label: "Nuit de l'Info · 2022",
+          title: 'National winner',
           text: "With my team: an online escape game to raise young people's awareness of STIs, and HIV in particular.",
         },
       ],
-      note: 'Full case studies: being written',
     },
     ai: {
       title: "Yes, I use AI. <em>Here's how.</em>",
