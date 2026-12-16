@@ -190,18 +190,26 @@ export const fr = {
           tone: 'rose',
           cards: [
             { text: 'Aplure Studio et ses offres' },
-            { text: "Note : « Comment j'utilise l'IA, en vrai »" },
+            { text: "Article : « Comment j'utilise l'IA, en vrai »" },
           ],
         },
         {
           title: 'En cours',
           tone: 'violet',
           cards: [
-            { text: 'Les études de cas (CHU, PME SaaS, répertoire des marques engagées)' },
-            { text: 'Note : retour sur la journée TechPourToutes' },
+            { text: 'Détail de ma mission PME SaaS' },
+            { text: 'Projet répertoire des marques engagées' },
           ],
         },
-        { title: 'Livré', tone: 'green', done: true, cards: [{ text: 'Landing page' }] },
+        {
+          title: 'Livré',
+          tone: 'green',
+          done: true,
+          cards: [
+            { text: 'Blog et note TechPourToutes' },
+            { text: 'Page parcours et détails de ma mission à ERIOS' },
+          ],
+        },
       ],
       count: (n: number) => `${n} carte${n > 1 ? 's' : ''}`,
       doneLabel: 'terminé',

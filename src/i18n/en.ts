@@ -182,18 +182,26 @@ export const en: Dictionary = {
           tone: 'rose',
           cards: [
             { text: 'Aplure Studio and its services' },
-            { text: 'Note: “How I really use AI”' },
+            { text: 'Article: “How I really use AI”' },
           ],
         },
         {
           title: 'In progress',
           tone: 'violet',
           cards: [
-            { text: 'Case studies (hospital, SaaS company, ethical brands directory)' },
-            { text: 'Note: looking back on the TechPourToutes day' },
+            { text: 'Details of my SaaS company role' },
+            { text: 'Ethical brands directory project' },
           ],
         },
-        { title: 'Done', tone: 'green', done: true, cards: [{ text: 'Landing page' }] },
+        {
+          title: 'Done',
+          tone: 'green',
+          done: true,
+          cards: [
+            { text: 'Blog and TechPourToutes note' },
+            { text: 'Experience page and details of my ERIOS role' },
+          ],
+        },
       ],
       count: (n: number) => `${n} card${n > 1 ? 's' : ''}`,
       doneLabel: 'done',

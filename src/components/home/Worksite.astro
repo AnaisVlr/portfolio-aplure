@@ -7,7 +7,7 @@ interface Props {
 
 const { worksite } = t(Astro.props.locale).home;
 // Inclinaisons alternées des post-it (2 à 6° dans la maquette).
-const tilts = ['3deg', '-2deg', '5deg', '-4deg', '2deg', '-5deg'];
+const tilts = ['3deg', '-2deg', '5deg', '-4deg', '-5deg', '-5deg'];
 let card = 0;
 ---
 
@@ -134,7 +134,7 @@ let card = 0;
     width: 56px;
     height: 14px;
     background: var(--accent);
-    opacity: 0.45;
+    opacity: 0.85;
   }
 
   :global([data-theme='dark']) .tape {
