@@ -50,21 +50,28 @@ export const en: Dictionary = {
     hats: {
       title: ['Three hats,', 'one person.'],
       lead: 'Three jobs in one head: nothing gets lost between the idea and the screen.',
-      cards: [
+      diagram: {
+        label: 'Three overlapping circles, Product, Design and Code, with me where they meet.',
+        me: 'me',
+      },
+      hats: [
         {
-          title: 'I listen.',
-          role: 'Product',
-          text: 'I get to the real need before drawing anything. Then I turn it into priorities, a backlog and a roadmap.',
+          circle: 'Product.',
+          title: 'I listen',
+          tone: 'rose',
+          text: 'I get to the real need before drawing anything, then turn it into priorities, a backlog and a roadmap.',
         },
         {
-          title: 'I translate.',
-          role: 'Product design · UX/UI',
-          text: 'I turn that need into clear flows and screens. And when the project calls for it, into a design system that holds up.',
+          circle: 'Design.',
+          title: 'I translate',
+          tone: 'violet',
+          text: 'I turn that need into clear flows and screens. And when the project calls for it, into a design system.',
         },
         {
-          title: 'I build.',
-          role: 'Software engineer',
-          text: "I code what I design: mostly front end, back end when needed. A full project doesn't scare me.",
+          circle: 'Code.',
+          title: 'I build',
+          tone: 'green',
+          text: 'I code what I design: mostly front end, back end when needed.',
         },
       ],
       note: 'I speak designer and I speak dev. Fluently.',
