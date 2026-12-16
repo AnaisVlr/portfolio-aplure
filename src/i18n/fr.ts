@@ -42,21 +42,29 @@ export const fr = {
     hats: {
       title: ['Trois casquettes,', 'une seule personne.'],
       lead: "Trois métiers dans une seule tête : rien ne se perd entre l'idée et l'écran.",
-      cards: [
+      diagram: {
+        label:
+          'Trois cercles qui se recoupent, Produit, Design et Code, avec moi à leur intersection.',
+        me: 'moi',
+      },
+      hats: [
         {
-          title: "J'écoute.",
-          role: 'Produit',
-          text: 'Je comprends le vrai besoin avant de dessiner quoi que ce soit. Puis je le transforme en priorités, en backlog et en roadmap.',
+          circle: 'Produit.',
+          title: "J'écoute",
+          tone: 'rose',
+          text: 'Je comprends le vrai besoin avant de dessiner quoi que ce soit, puis je le transforme en priorités, en backlog et en roadmap.',
         },
         {
-          title: 'Je traduis.',
-          role: 'Product design · UX/UI',
-          text: 'Je transforme ce besoin en parcours et en écrans clairs. Et quand le projet le justifie, en un design system qui tient la route.',
+          circle: 'Design.',
+          title: 'Je traduis',
+          tone: 'violet',
+          text: 'Je transforme ce besoin en parcours et en écrans clairs. Et quand le projet le justifie, en design system.',
         },
         {
-          title: 'Je construis.',
-          role: 'Ingénieure informatique',
-          text: 'Je code ce que je conçois : le front surtout, le back quand il le faut. Un projet complet ne me fait pas peur.',
+          circle: 'Code.',
+          title: 'Je construis',
+          tone: 'green',
+          text: 'Je code ce que je conçois : le front surtout, le back quand il le faut.',
         },
       ],
       note: 'Je parle designer et je parle dev. Couramment.',
