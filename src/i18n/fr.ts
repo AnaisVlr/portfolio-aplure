@@ -65,47 +65,43 @@ export const fr = {
       title: 'Jeune, oui. <em>Débutante, non.</em>',
       lead: "Peu d'années au compteur, mais déjà de vrais chantiers.",
       current: {
-        label: 'En ce moment · PME SaaS',
-        since: 'Depuis 2024',
-        title: 'Product designer et ingénieure front, devenue aussi product owner',
-        text: "Je suis arrivée moitié design, moitié dev. Très vite, j'ai compris qu'on ne dessine pas bien un produit dont on ne connaît pas les utilisateurs. Alors j'ai pris ma place côté produit, et j'y porte aujourd'hui aussi la casquette de product owner.",
-        scale: 'Avant → après',
-        before: 'Avant',
-        after: 'Après',
-        rows: [
+        label: 'En ce moment · Product designer, ingénieure front et product owner · PME SaaS',
+        title:
+          "Quand je suis arrivée, il n'y avait aucun designer. Aujourd'hui, le design fait partie du process.",
+        text: "Arrivée moitié design, moitié dev, j'ai aussi pris ma place côté produit. On conçoit maintenant avant de coder.",
+        figures: [
+          { value: '20', label: 'composants dans le design system, de Figma au code' },
+          { value: '4', label: "applications qui l'utilisent" },
           {
-            before: 'Aucun designer',
-            after: '<strong>Le design intégré au process</strong> : on conçoit avant de coder',
-          },
-          {
-            before: '1 application',
-            after:
-              "<strong>1 design system</strong> d'environ 20 composants, de Figma jusqu'au code",
-          },
-          { before: null, after: 'Utilisé sur <strong>4 applications</strong>' },
-          {
-            before: null,
-            after:
-              "<strong>2 fois moins</strong> de temps passé sur l'interface par les devs, qui n'écrivent plus de CSS",
+            value: '÷2',
+            valueLabel: 'Divisé par deux :',
+            label: "de temps passé sur l'interface par les devs",
           },
         ],
+        hatsLabel: 'trois casquettes :',
+        hats: ['Design', 'Front', 'Produit'],
       },
-      alsoTitle: 'Aussi sur le plan',
-      also: [
+      erios: {
+        label: 'UX/UI Designer · ERIOS · 2023 → 2024',
+        note: 'du papier au prototype',
+        title: 'Faire de la place aux récits des soignants',
+        text: [
+          'CHU de Montpellier × Dedalus × Université de Montpellier.',
+          'Un outil de notes médicales avec une IA intégrée.',
+        ],
+      },
+      more: [
         {
-          title: 'Santé · Projet ERIOS',
-          text: "Avec le CHU de Montpellier, Dedalus et l'Université de Montpellier : la conception d'un chatbot IA intégré au dossier patient, pour aider les soignants à retrouver plus vite les informations dont ils ont besoin.",
+          label: 'Agriculture · Bali · 2023',
+          title: 'Développeuse full stack',
+          text: "Une application qui réunit les fermiers et l'État au même endroit, pour simplifier la commande et l'envoi des engrais.",
         },
         {
-          title: 'Agriculture · Bali',
-          text: "Une application web full stack qui réunit les fermiers et l'État au même endroit, pour simplifier la commande et l'envoi des engrais.",
-        },
-        {
-          title: "Lauréate nationale de la Nuit de l'Info 2022",
+          label: "Nuit de l'Info · 2022",
+          title: 'Lauréate nationale',
           text: 'Avec mon équipe : un escape game en ligne pour sensibiliser les jeunes aux IST, et en particulier au VIH.',
         },
       ],
-      note: 'Études de cas complètes : en cours de rédaction',
     },
     ai: {
       title: "Oui, j'utilise l'IA. <em>Voilà comment.</em>",
