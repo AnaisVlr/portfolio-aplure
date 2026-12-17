@@ -1,9 +1,14 @@
 ---
 import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Button from '@/components/Button.astro';
 import WireframeMockup from '@/components/erios/WireframeMockup.astro';
 import CareNotesMockup from '@/components/home/CareNotesMockup.astro';
 import sketches from '@/assets/erios-sketches.png';
+import canva from '@/assets/logos/canva.png';
+import figma from '@/assets/logos/figma.png';
+import miro from '@/assets/logos/miro.png';
+import zotero from '@/assets/logos/zotero.png';
 import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { localizePath, t, type Locale } from '@/i18n';
@@ -16,6 +21,13 @@ const { locale } = Astro.props;
 const { eriosPage: page } = t(locale);
 const { problem, process, result, learnings, contact } = page;
 const careerHref = localizePath('/parcours/', locale);
+// Logos des outils (exportés de la maquette, rendus en PNG 3x puis servis en AVIF/WebP).
+const logos: Record<string, ImageMetadata> = {
+  Zotero: zotero,
+  Miro: miro,
+  Figma: figma,
+  Canva: canva,
+};
 const pad = (n: number) => String(n).padStart(2, '0');
 const abs = (path: string) => new URL(localizePath(path, locale), Astro.site).href;
 const { header } = t(locale);
@@ -133,7 +145,18 @@ const jsonLd = {
               <p class="step__text">{step.text}</p>
               <p class="step__tool">
                 <span class="step__tool-label">{process.toolLabel}</span>
-                <span class="step__tool-name">{step.tool}</span>
+                <span class="step__tool-logo always-light">
+                  <Picture
+                    src={logos[step.tool]}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="png"
+                    alt={step.tool}
+                    width={logos[step.tool].width / 3}
+                    height={logos[step.tool].height / 3}
+                    densities={[1, 2, 3]}
+                    loading="lazy"
+                  />
+                </span>
               </p>
             </li>
           ))}
@@ -466,8 +489,18 @@ const jsonLd = {
     color: var(--color-text-soft);
   }
 
-  .step__tool-name {
-    font-weight: 600;
+  /* Fond clair même en thème sombre : les logos (texte noir) restent lisibles. */
+  .step__tool-logo {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
+
+  .step__tool-logo :global(img) {
+    display: block;
+    width: auto;
+    height: 24px;
   }
 
   /* 4. Le résultat */
