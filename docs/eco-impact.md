@@ -30,14 +30,14 @@ Pour comparaison, une page web médiane pèse environ 2,3 Mo (HTTP Archive, 2025
 ## Choix qui allègent le site
 
 - **Zéro framework JavaScript** côté navigateur : Astro génère du HTML statique.
-- **Polices auto-hébergées et allégées** (`scripts/build-fonts.sh`) : sous-ensemble latin, axes variables figés (Fraunces `SOFT=0`, `WONK=1`), graisses limitées. 392 Ko → 175 Ko.
+- **Polices auto-hébergées et allégées** (`scripts/build-fonts.sh`) : DM Serif Display (une seule graisse, droit et italique) pour les titres, Caveat figée en graisse 700 pour les notes manuscrites, police du système pour le texte courant. Sous-ensemble latin. 392 Ko → 175 Ko (Fraunces + Inter) → 71 Ko.
 - **Photos en AVIF** (WebP en secours), à la bonne taille selon l'écran : 8 à 74 Ko au lieu de 0,3 à 0,8 Mo pour les originaux.
 - **CSS inline** et limité à la page : aucune requête bloquante supplémentaire.
 - **Hébergement statique** sur Cloudflare Workers (fichiers statiques) : pas de serveur applicatif ni de base de données.
 
 ## Pistes pour aller plus loin
 
-- Les polices représentent 60 à 80 % du poids : supprimer Fraunces italique (63 Ko) ou Caveat (36 Ko) ferait baisser le total de 15 à 30 %, au prix d'un écart avec la maquette.
+- Caveat (25 Ko) reste la police la plus coûteuse pour ce qu'elle affiche : la remplacer par une police manuscrite du système la supprimerait, au prix d'un rendu différent selon l'appareil.
 - Toute nouvelle photo : passer par `<Picture>` (AVIF + WebP) comme dans `PhotoCollage.astro`.
 
 ## Refaire les mesures
