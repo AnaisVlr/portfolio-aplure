@@ -1,17 +1,41 @@
 ---
 import Timeline from '@/components/career/Timeline.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { t, type Locale } from '@/i18n';
+import { localizePath, t, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { careerPage } = t(locale);
+const { careerPage, header } = t(locale);
+const abs = (path: string) => new URL(localizePath(path, locale), Astro.site).href;
+
+// Page de profil : elle décrit la personne déjà déclarée dans Seo.astro (#person).
+const jsonLd = {
+  '@type': 'ProfilePage',
+  '@id': `${abs('/parcours/')}#page`,
+  url: abs('/parcours/'),
+  name: careerPage.meta.title,
+  description: careerPage.meta.description,
+  inLanguage: locale,
+  mainEntity: { '@id': new URL('/#person', Astro.site).href },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: header.nav[0].label, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: careerPage.eyebrow, item: abs('/parcours/') },
+    ],
+  },
+};
 ---
 
-<BaseLayout locale={locale} title={careerPage.meta.title} description={careerPage.meta.description}>
+<BaseLayout
+  locale={locale}
+  title={careerPage.meta.title}
+  description={careerPage.meta.description}
+  jsonLd={jsonLd}
+>
   <div class="container">
     <header class="intro">
       <p class="eyebrow">{careerPage.eyebrow}</p>
