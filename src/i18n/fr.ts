@@ -251,7 +251,7 @@ export const fr = {
   },
   eriosPage: {
     meta: {
-      title: 'ERIOS : faire de la place aux récits des soignants · Anaïs Velcker',
+      title: 'ERIOS, les récits des soignants · Anaïs Velcker',
       description:
         "Étude de cas : le prototype d'un outil de notes médicales avec une IA intégrée, conçu avec Dedalus, le CHU et l'Université de Montpellier.",
     },
@@ -331,8 +331,11 @@ export const fr = {
       after: {
         title: 'Et après',
         text: "Le projet a continué après mon départ. Il est à l'origine d'ERIOS Assistant, l'IA générative que le CHU de Montpellier développe et héberge lui-même : les données ne sortent pas de l'hôpital. Elle aide les soignants à structurer leurs notes et à rédiger comptes rendus et courriers. Elle est aujourd'hui en expérimentation, notamment pour les comptes rendus des urgences pédiatriques.",
-        // Lien vers l'article (« Lire l'article sur ERIOS Assistant ») : affiché dès qu'une URL est renseignée.
-        link: { label: "Lire l'article sur ERIOS Assistant", href: '' },
+        link: {
+          label: "Lire l'article sur ERIOS Assistant",
+          href: 'https://www.chu-montpellier.fr/fr/alliance-sante-ia',
+          lang: 'fr',
+        },
       },
     },
     learnings: {

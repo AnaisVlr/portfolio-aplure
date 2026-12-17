@@ -17,9 +17,48 @@ const { eriosPage: page } = t(locale);
 const { problem, process, result, learnings, contact } = page;
 const careerHref = localizePath('/parcours/', locale);
 const pad = (n: number) => String(n).padStart(2, '0');
+const abs = (path: string) => new URL(localizePath(path, locale), Astro.site).href;
+const { header } = t(locale);
+
+// Étude de cas : une page qui présente un projet (CreativeWork) mené par la personne du site.
+const jsonLd = {
+  '@type': 'WebPage',
+  '@id': `${abs('/parcours/erios/')}#page`,
+  url: abs('/parcours/erios/'),
+  name: page.meta.title,
+  description: page.meta.description,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'CreativeWork',
+    name: `ERIOS · ${page.title}`,
+    abstract: page.lead,
+    keywords: page.tags.join(', '),
+    temporalCoverage: '2023-09/2024-09',
+    creator: { '@id': new URL('/#person', Astro.site).href },
+    sourceOrganization: [
+      { '@type': 'Organization', name: 'Dedalus' },
+      { '@type': 'Organization', name: 'CHU de Montpellier' },
+      { '@type': 'Organization', name: 'Université de Montpellier' },
+    ],
+  },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: header.nav[0].label, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: page.back, item: abs('/parcours/') },
+      { '@type': 'ListItem', position: 3, name: 'ERIOS', item: abs('/parcours/erios/') },
+    ],
+  },
+};
 ---
 
-<BaseLayout locale={locale} title={page.meta.title} description={page.meta.description}>
+<BaseLayout
+  locale={locale}
+  title={page.meta.title}
+  description={page.meta.description}
+  type="article"
+  jsonLd={jsonLd}
+>
   <article class="container case">
     <!-- 1. En-tête -->
     <header class="hero">
@@ -167,7 +206,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <h2 class="heading">{result.after.title}</h2>
         <p>{result.after.text}</p>
         {result.after.link.href && (
-          <a class="more" href={result.after.link.href}>
+          <a class="more" href={result.after.link.href} hreflang={result.after.link.lang}>
             {result.after.link.label}
             <span aria-hidden="true">→</span>
           </a>

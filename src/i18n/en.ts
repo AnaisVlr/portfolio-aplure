@@ -241,7 +241,7 @@ export const en: Dictionary = {
   },
   eriosPage: {
     meta: {
-      title: "ERIOS: making room for caregivers' stories · Anaïs Velcker",
+      title: "ERIOS, caregivers' stories · Anaïs Velcker",
       description:
         'Case study: the prototype of a medical notes tool with built-in AI, designed with Dedalus, Montpellier University Hospital and the University of Montpellier.',
     },
@@ -321,7 +321,11 @@ export const en: Dictionary = {
       after: {
         title: 'What came next',
         text: 'The project carried on after I left. It led to ERIOS Assistant, the generative AI that Montpellier University Hospital develops and hosts itself: the data never leaves the hospital. It helps caregivers structure their notes and write reports and letters. It is now being trialled, notably for paediatric emergency reports.',
-        link: { label: 'Read the article about ERIOS Assistant', href: '' },
+        link: {
+          label: 'Read the article about ERIOS Assistant (in French)',
+          href: 'https://www.chu-montpellier.fr/fr/alliance-sante-ia',
+          lang: 'fr',
+        },
       },
     },
     learnings: {
