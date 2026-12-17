@@ -314,4 +314,123 @@ export const en: Dictionary = {
       },
     },
   },
+  eriosPage: {
+    meta: {
+      title: "ERIOS, caregivers' stories · Anaïs Velcker",
+      description:
+        'Case study: the prototype of a medical notes tool with built-in AI, designed with Dedalus, Montpellier University Hospital and the University of Montpellier.',
+    },
+    back: 'My career',
+    dates: { from: 'Sept. 2023', to: 'Sept. 2024' },
+    until: 'to',
+    title: "Making room for caregivers' stories.",
+    titleEm: 'In a patient record built for checkboxes.',
+    lead: "During my final year of engineering school, I was lucky enough to take part in ERIOS (a research and integration space for digital health tools), a consortium between Dedalus, a European leader in healthcare software, Montpellier University Hospital and the University of Montpellier. Its goal: build tomorrow's electronic patient record together with caregivers, by testing new tools, AI included, in real conditions.",
+    tagsLabel: 'Topics',
+    tags: ['UX/UI design', 'Research', 'Health'],
+    problem: {
+      title: 'The starting point',
+      quote: '“In our job, we spend our time telling stories.”',
+      quoteSource: 'A doctor on the team, the day the project was born',
+      text: "Except healthcare software prefers structured data. Free-text notes have no real place there: they get scattered across the record, copied from one screen to another, and finding them takes time. That time spent documenting weighs heavily on caregivers' exhaustion, and on the quality of the care patients receive.",
+      idea: 'That is where the idea came from: what if all the notes lived in one place, with an AI to help read them?',
+    },
+    process: {
+      title: 'The main stages of the project',
+      toolLabel: 'Tool',
+      steps: [
+        {
+          title: 'Understand',
+          text: 'Literature review, analysis of existing tools, conversations with the caregivers on the team. I learned to do real research, academic research included: reading, sorting and citing scientific papers.',
+          tool: 'Zotero',
+        },
+        {
+          title: 'Explore',
+          text: 'Sketches, wireframes, several versions of each component. For every idea, I write down why we keep it or why we drop it.',
+          tool: 'Miro',
+        },
+        {
+          title: 'Prototype',
+          text: "An interactive prototype in Figma, built with atomic design and faithful to the vendor's design system. The missing components, like the chatbot ones, I created myself.",
+          tool: 'Figma',
+        },
+        {
+          title: 'Present',
+          text: 'Demos for R&D, healthcare institutions and caregivers, in French and in English. That is where the project found its supporters.',
+          tool: 'Canva',
+        },
+      ],
+    },
+    result: {
+      title: 'From sketch to prototype',
+      sketch: {
+        title: '1. The sketch',
+        text: 'On paper first. Four variants to place the three areas of the screen, the summary, the notes and the AI assistant, and discuss them with the team.',
+        alt: 'Four hand-drawn sketches of the screen, numbered 1 to 4: each one places the summary, the notes and the AI assistant differently.',
+      },
+      wireframe: {
+        title: '2. The wireframe',
+        text: 'In Figma, in grey: structure before style. We agree on how the screen is organised before talking about colours and components.',
+      },
+      prototype: {
+        title: '3. The prototype',
+        text: "The vendor's design system, real interactions, realistic data. Three choices make the difference:",
+        caption:
+          'Screen redrawn for this portfolio, with a made-up patient and notes. The real mockups stay at Dedalus, and no patient data appears here.',
+        points: [
+          {
+            title: 'A summary you can read two ways',
+            text: 'By date to follow the stay, by type to quickly find a specific note.',
+          },
+          {
+            title: 'All the notes in one place',
+            text: 'A marker follows your reading and moves along with the summary. You never lose your place.',
+          },
+          {
+            title: 'An AI assistant right next to them',
+            text: "Favourite prompts in one click: sum up the patient's situation in two lines, explain a report in plain words.",
+          },
+        ],
+        note: 'Every choice relies on principles of perception (Gestalt)',
+      },
+      after: {
+        title: 'What came next',
+        text: 'The project carried on after I left. It led to ERIOS Assistant, the generative AI that Montpellier University Hospital develops and hosts itself: the data never leaves the hospital. It helps caregivers structure their notes and write reports and letters. It is now being trialled, notably for paediatric emergency reports.',
+        link: {
+          label: 'Read the article about ERIOS Assistant (in French)',
+          href: 'https://www.chu-montpellier.fr/fr/alliance-sante-ia',
+          lang: 'fr',
+        },
+      },
+    },
+    learnings: {
+      title: 'What I take away',
+      items: [
+        {
+          title: 'Research is a skill you learn.',
+          text: 'Literature review, scientific papers, Zotero: I learned to carry out real research, academic research included, and to design from what it teaches me.',
+        },
+        {
+          title: 'A design choice has to be justified.',
+          text: 'I learned to rely on Gestalt and cognitive psychology to defend my mockups in front of the different stakeholders.',
+        },
+        {
+          title: 'A prototype is built like code.',
+          text: 'Components, variables, interactions: everything is planned from the start. I started over several times before I understood it.',
+        },
+        {
+          title: 'Design is where I want to be.',
+          text: 'I came from web development. This project made me change course.',
+        },
+      ],
+      note: "It was during this project that I moved from code to design. I haven't changed my mind since.",
+    },
+    contact: {
+      title: 'An idea you want to bring to life?',
+      titleEm: "Let's talk.",
+      text: 'Just like with ERIOS, I can help you go from idea to prototype: understand the need, explore options, then build something you can show and test.',
+      write: 'Write to me',
+      career: 'See my whole career',
+    },
+  },
 };
