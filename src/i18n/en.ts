@@ -20,7 +20,7 @@ export const en: Dictionary = {
     navLabel: 'Main navigation',
     nav: [
       { label: 'Home', path: '/' },
-      { label: 'Career', path: '/parcours/' },
+      { label: 'About', path: '/parcours/' },
       { label: 'Blog', path: '/blog/' },
     ],
   },
@@ -120,13 +120,35 @@ export const en: Dictionary = {
   },
   careerPage: {
     meta: {
-      title: 'My career · Anaïs Velcker',
+      title: 'About · Anaïs Velcker',
       description:
-        'Engineer by training, product designer and front-end developer: my career step by step, from prep school to Aplure Studio.',
+        'Who I am, how I work and my career step by step: engineer by training, product owner, product designer and front-end developer.',
     },
-    eyebrow: 'Career',
-    title: 'My career, <em>step by step.</em>',
+    eyebrow: 'About',
+    title: 'Who I am, <em>where I come from.</em>',
     lead: 'A path a little outside the boxes, and one that suits me: an engineer by training, I found my place where design, product and code meet.',
+    timelineTitle: 'My career, <em>step by step.</em>',
+    offstage: {
+      title: 'Off the plan.',
+      photoAlt: 'Anaïs climbing a rock face',
+      intro:
+        'People who know me say: determined, curious, creative, caring. People who work with me add: rigorous, committed, entrepreneurial, spontaneous.',
+      thingsTitle: "3 things my CV doesn't say",
+      things: [
+        "<strong>I bring people together.</strong> In my group of friends, I'm the one who spots the events, gets everyone on board, and introduces people who'd never have met otherwise. At work, I do the same: designers, devs and business teams around the same table.",
+        '<strong>I climb.</strong> Bouldering or outdoor routes, whenever I can. In bouldering, a route is called a “problem”. That might explain a lot.',
+        "<strong>I have one foot in the UK.</strong> I've travelled there a lot, I feel strangely at home there, and I love its visual identity. Living and working there for a while is part of my plan.",
+      ],
+      note: 'Otherwise: books, and a list of restaurants to try that never gets shorter.',
+      manualTitle: 'My user manual',
+      manual: [
+        "I ask a lot of questions. That's how I find the real need.",
+        "I'm a stickler for detail, because I like things done well.",
+        'I need meaning. When a project has it, I put all my energy into it.',
+      ],
+      yes: '<strong>Yes</strong> to teams where every role counts, design included.',
+      no: '<strong>No</strong> to schedules that run on burnt-out teams.',
+    },
     listLabel: 'The steps of my career, from the most recent to the oldest',
     until: 'to',
     steps: [
@@ -196,9 +218,56 @@ export const en: Dictionary = {
     hero: {
       hello: "Hi, I'm Anaïs!",
       lines: ['I listen', 'I translate', 'I build'],
-      lead: 'Product owner, product designer and software engineer, I turn fuzzy needs into digital tools that are useful to people and light on the planet.',
+      lead: 'I design and build accessible, lightweight web services, from the first need to launch. Product owner, product designer and developer: one person to talk to, nothing lost along the way.',
       cta: "Let's talk",
+      offersCta: 'See what I offer',
       photoAlt: 'Portrait of Anaïs Velcker, smiling',
+    },
+    offers: {
+      title: 'What I can do <em>for you.</em>',
+      lead: 'For non-profits, small businesses and purpose-driven organisations. Accessibility (RGAA, DSFR) and sobriety included, every time.',
+      families: [
+        {
+          tone: 'rose',
+          title: 'Understand',
+          offers: [
+            {
+              title: 'Accessibility and sobriety review',
+              text: 'I put your site through its paces: measurement tools, keyboard navigation, screen reader, contrast, page weight. You get a clear report and a prioritised action plan.',
+            },
+            {
+              title: 'Workshops',
+              text: 'Scoping the need, co-design with your users, prioritisation or accessibility awareness: I prepare, facilitate and report back.',
+            },
+          ],
+        },
+        {
+          tone: 'violet',
+          title: 'Build',
+          offers: [
+            {
+              title: 'Turnkey website or web tool',
+              text: 'From scoping to launch: mockups, development, testing. An accessible, lightweight tool that is easy to keep alive.',
+            },
+            {
+              title: 'Design system',
+              text: 'I take stock of what exists, then create or tidy up a library of accessible components, from Figma to code, fully documented.',
+            },
+          ],
+        },
+        {
+          tone: 'green',
+          title: 'Reinforce',
+          offers: [
+            {
+              title: 'Product reinforcement',
+              text: 'I join your team as product owner, product designer or front-end developer, a few days a week or on a longer assignment.',
+            },
+          ],
+        },
+      ],
+      note: "Every project is different: let's talk, and I'll send you a clear quote.",
+      cta: "Let's talk",
     },
     hats: {
       title: ['Three hats,', 'one person.'],
@@ -320,64 +389,16 @@ export const en: Dictionary = {
       },
       note: 'The long version is coming in my build notes.',
     },
-    offstage: {
-      title: 'Off the plan.',
-      photoAlt: 'Anaïs climbing a rock face',
-      intro:
-        'People who know me say: determined, curious, creative, caring. People who work with me add: rigorous, committed, entrepreneurial, spontaneous.',
-      thingsTitle: "3 things my CV doesn't say",
-      things: [
-        "<strong>I bring people together.</strong> In my group of friends, I'm the one who spots the events, gets everyone on board, and introduces people who'd never have met otherwise. At work, I do the same: designers, devs and business teams around the same table.",
-        '<strong>I climb.</strong> Bouldering or outdoor routes, whenever I can. In bouldering, a route is called a “problem”. That might explain a lot.',
-        "<strong>I have one foot in the UK.</strong> I've travelled there a lot, I feel strangely at home there, and I love its visual identity. Living and working there for a while is part of my plan.",
-      ],
-      note: 'Otherwise: books, and a list of restaurants to try that never gets shorter.',
-      manualTitle: 'My user manual',
-      manual: [
-        "I ask a lot of questions. That's how I find the real need.",
-        "I'm a stickler for detail, because I like things done well.",
-        'I need meaning. When a project has it, I put all my energy into it.',
-      ],
-      yes: '<strong>Yes</strong> to teams where every role counts, design included.',
-      no: '<strong>No</strong> to schedules that run on burnt-out teams.',
-    },
-    worksite: {
-      title: 'This site is under construction. <em>On purpose.</em>',
-      lead: "I'm a product owner: I ship small, but well. Here's this page's board.",
-      columns: [
-        {
-          title: 'To do',
-          tone: 'rose',
-          cards: [
-            { text: 'Aplure Studio and its services' },
-            { text: 'Note: “How I really use AI”' },
-          ],
-        },
-        {
-          title: 'In progress',
-          tone: 'violet',
-          cards: [
-            { text: 'Case studies (hospital, SaaS company, ethical brands directory)' },
-            { text: 'Note: looking back on the TechPourToutes day' },
-          ],
-        },
-        { title: 'Done', tone: 'green', done: true, cards: [{ text: 'Landing page' }] },
-      ],
-      count: (n: number) => `${n} card${n > 1 ? 's' : ''}`,
-      doneLabel: 'done',
-      note: 'Yes, I update my own kanban. Occupational hazard.',
-    },
     contact: {
       title: 'Shall we work together?',
-      lead: "I'm setting up <strong>Aplure Studio</strong>, my product design studio. The first projects are coming soon, and we can already talk.",
+      lead: "I'm launching <strong>Aplure Studio</strong>, my product design studio. The first projects are on their way, and we can already talk.",
       project: {
         title: 'Got a project?',
         audience: 'Non-profit, local authority, purpose-driven organisation, startup…',
         items: [
-          '<strong>Shape and steer your product:</strong> needs, priorities, roadmap, follow-up.',
-          '<strong>Design your flows and screens,</strong> and your design system if your project needs one.',
-          '<strong>Build your tool,</strong> front end to back end.',
-          '<strong>Or carry it all,</strong> from idea to launch.',
+          '<strong>Understand:</strong> an accessibility and sobriety review, or a workshop to scope your need.',
+          '<strong>Build:</strong> your website, your tool or your design system, from idea to launch.',
+          '<strong>Reinforce:</strong> your team, as product owner, designer or front-end developer.',
         ],
         honesty: "And if part of it is beyond my skills, I'll tell you.",
         cta: 'Write to me',

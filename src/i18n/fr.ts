@@ -19,7 +19,7 @@ export const fr = {
     navLabel: 'Navigation principale',
     nav: [
       { label: 'Accueil', path: '/' },
-      { label: 'Parcours', path: '/parcours/' },
+      { label: 'À propos', path: '/parcours/' },
       { label: 'Blog', path: '/blog/' },
     ],
   },
@@ -120,13 +120,35 @@ export const fr = {
   },
   careerPage: {
     meta: {
-      title: 'Mon parcours · Anaïs Velcker',
+      title: 'À propos · Anaïs Velcker',
       description:
-        'Ingénieure de formation, product designer et développeuse front : mon parcours étape par étape, de la prépa à Aplure Studio.',
+        'Qui je suis, comment je travaille et mon parcours étape par étape : ingénieure de formation, product owner, product designer et développeuse front.',
     },
-    eyebrow: 'Parcours',
-    title: 'Mon parcours, <em>étape par étape.</em>',
+    eyebrow: 'À propos',
+    title: "Qui je suis, <em>d'où je viens.</em>",
     lead: "Un parcours un peu hors des cases, et qui me ressemble : ingénieure de formation, j'ai trouvé ma place là où le design, le produit et le code se croisent.",
+    timelineTitle: 'Mon parcours, <em>étape par étape.</em>',
+    offstage: {
+      title: 'Hors plan.',
+      photoAlt: 'Anaïs en train de grimper une falaise',
+      intro:
+        'Ceux qui me connaissent disent : déterminée, curieuse, créative, bienveillante. Ceux qui bossent avec moi ajoutent : rigoureuse, impliquée, entreprenante, spontanée.',
+      thingsTitle: '3 choses que mon CV ne dit pas',
+      things: [
+        "<strong>Je rassemble.</strong> Dans ma bande, c'est moi qui repère les événements, qui embarque tout le monde, et qui fais se rencontrer des gens qui ne se seraient jamais parlé. Au boulot, je fais pareil : designers, devs et métier autour de la même table.",
+        "<strong>Je grimpe.</strong> Du bloc ou de la falaise, dès que je peux. En bloc, une voie s'appelle un « problème ». Ça explique peut-être pas mal de choses.",
+        "<strong>J'ai un pied au Royaume-Uni.</strong> J'y ai beaucoup voyagé, je m'y sens étrangement chez moi, et j'adore son identité visuelle. Y vivre et y travailler un temps, c'est dans mon plan.",
+      ],
+      note: 'Et sinon : des livres, et une liste de restos à tester qui ne raccourcit jamais.',
+      manualTitle: "Mon mode d'emploi",
+      manual: [
+        "Je pose beaucoup de questions. C'est comme ça que je trouve le vrai besoin.",
+        "Je suis pointilleuse, parce que j'aime les choses bien faites.",
+        "J'ai besoin de sens. Quand un projet en a, j'y mets toute mon énergie.",
+      ],
+      yes: '<strong>Oui</strong> aux équipes où chaque métier compte, design compris.',
+      no: "<strong>Non</strong> aux plannings qui tiennent sur l'épuisement des équipes.",
+    },
     listLabel: 'Les étapes de mon parcours, de la plus récente à la plus ancienne',
     until: 'à',
     steps: [
@@ -196,9 +218,56 @@ export const fr = {
     hero: {
       hello: "Salut, moi c'est Anaïs !",
       lines: ["J'écoute", 'Je traduis', 'Je construis'],
-      lead: 'Product owner, product designer et ingénieure informatique, je transforme des besoins flous en outils numériques utiles aux gens et sobres pour la planète.',
+      lead: 'Je conçois et développe des services web accessibles et sobres, du besoin jusqu’à la mise en ligne. Product owner, product designer et développeuse : un seul interlocuteur, rien ne se perd en route.',
       cta: 'On en parle ?',
+      offersCta: 'Voir ce que je propose',
       photoAlt: "Portrait d'Anaïs Velcker, souriante",
+    },
+    offers: {
+      title: 'Ce que je peux faire <em>pour toi.</em>',
+      lead: 'Pour les associations, les TPE, les PME et les structures engagées. Accessibilité (RGAA, DSFR) et sobriété comprises, à chaque fois.',
+      families: [
+        {
+          tone: 'rose',
+          title: 'Comprendre',
+          offers: [
+            {
+              title: 'Diagnostic accessibilité et sobriété',
+              text: 'Je passe ton site au crible : outils de mesure, navigation au clavier, lecteur d’écran, contrastes, poids des pages. Tu reçois un rapport clair et un plan d’action priorisé.',
+            },
+            {
+              title: 'Ateliers',
+              text: 'Cadrage du besoin, co-conception avec tes utilisateurs, priorisation ou sensibilisation à l’accessibilité : je prépare, j’anime et je restitue.',
+            },
+          ],
+        },
+        {
+          tone: 'violet',
+          title: 'Construire',
+          offers: [
+            {
+              title: 'Site ou outil web clé en main',
+              text: 'Du cadrage à la mise en ligne : maquettes, développement, tests. Un outil accessible, léger et facile à faire vivre.',
+            },
+            {
+              title: 'Design system',
+              text: 'Je fais l’inventaire de l’existant, puis je crée ou je remets en ordre une bibliothèque de composants accessibles, de Figma jusqu’au code, documentée.',
+            },
+          ],
+        },
+        {
+          tone: 'green',
+          title: 'Renforcer',
+          offers: [
+            {
+              title: 'Renfort produit',
+              text: 'Je rejoins ton équipe comme product owner, product designer ou développeuse front, quelques jours par semaine ou sur une mission plus longue.',
+            },
+          ],
+        },
+      ],
+      note: 'Chaque projet est différent : on en parle, et je te fais un devis clair.',
+      cta: 'On en parle ?',
     },
     hats: {
       title: ['Trois casquettes,', 'une seule personne.'],
@@ -330,64 +399,16 @@ export const fr = {
       },
       note: 'La version longue arrive dans mes notes de chantier.',
     },
-    offstage: {
-      title: 'Hors plan.',
-      photoAlt: 'Anaïs en train de grimper une falaise',
-      intro:
-        'Ceux qui me connaissent disent : déterminée, curieuse, créative, bienveillante. Ceux qui bossent avec moi ajoutent : rigoureuse, impliquée, entreprenante, spontanée.',
-      thingsTitle: '3 choses que mon CV ne dit pas',
-      things: [
-        "<strong>Je rassemble.</strong> Dans ma bande, c'est moi qui repère les événements, qui embarque tout le monde, et qui fais se rencontrer des gens qui ne se seraient jamais parlé. Au boulot, je fais pareil : designers, devs et métier autour de la même table.",
-        "<strong>Je grimpe.</strong> Du bloc ou de la falaise, dès que je peux. En bloc, une voie s'appelle un « problème ». Ça explique peut-être pas mal de choses.",
-        "<strong>J'ai un pied au Royaume-Uni.</strong> J'y ai beaucoup voyagé, je m'y sens étrangement chez moi, et j'adore son identité visuelle. Y vivre et y travailler un temps, c'est dans mon plan.",
-      ],
-      note: 'Et sinon : des livres, et une liste de restos à tester qui ne raccourcit jamais.',
-      manualTitle: "Mon mode d'emploi",
-      manual: [
-        "Je pose beaucoup de questions. C'est comme ça que je trouve le vrai besoin.",
-        "Je suis pointilleuse, parce que j'aime les choses bien faites.",
-        "J'ai besoin de sens. Quand un projet en a, j'y mets toute mon énergie.",
-      ],
-      yes: '<strong>Oui</strong> aux équipes où chaque métier compte, design compris.',
-      no: "<strong>Non</strong> aux plannings qui tiennent sur l'épuisement des équipes.",
-    },
-    worksite: {
-      title: "Ce site est en chantier. <em>Et c'est voulu.</em>",
-      lead: 'Je suis product owner : je livre petit, mais bien. Voici le tableau de bord de cette page.',
-      columns: [
-        {
-          title: 'À faire',
-          tone: 'rose',
-          cards: [
-            { text: 'Aplure Studio et ses offres' },
-            { text: "Note : « Comment j'utilise l'IA, en vrai »" },
-          ],
-        },
-        {
-          title: 'En cours',
-          tone: 'violet',
-          cards: [
-            { text: 'Les études de cas (CHU, PME SaaS, répertoire des marques engagées)' },
-            { text: 'Note : retour sur la journée TechPourToutes' },
-          ],
-        },
-        { title: 'Livré', tone: 'green', done: true, cards: [{ text: 'Landing page' }] },
-      ],
-      count: (n: number) => `${n} carte${n > 1 ? 's' : ''}`,
-      doneLabel: 'terminé',
-      note: 'Oui, je mets à jour mon propre kanban. Déformation professionnelle.',
-    },
     contact: {
       title: 'On travaille ensemble ?',
-      lead: 'Je prépare <strong>Aplure Studio</strong>, mon studio de design produit. Les premières missions arrivent bientôt, et on peut déjà en parler.',
+      lead: 'Je lance <strong>Aplure Studio</strong>, mon studio de design produit. Les premières missions arrivent, et on peut déjà en parler.',
       project: {
         title: 'Tu as un projet ?',
         audience: 'Asso, collectivité, structure engagée, startup…',
         items: [
-          '<strong>Cadrer et piloter ton produit :</strong> besoins, priorités, roadmap, suivi.',
-          '<strong>Concevoir tes parcours et tes écrans,</strong> et ton design system si ton projet en a besoin.',
-          '<strong>Développer ton outil,</strong> du front au back.',
-          "<strong>Ou tout porter,</strong> de l'idée à la mise en ligne.",
+          '<strong>Comprendre :</strong> un diagnostic accessibilité et sobriété, ou un atelier pour cadrer ton besoin.',
+          '<strong>Construire :</strong> ton site, ton outil ou ton design system, de l’idée à la mise en ligne.',
+          '<strong>Renforcer :</strong> ton équipe, comme product owner, designer ou développeuse front.',
         ],
         honesty: 'Et si une partie dépasse mes compétences, je te le dis.',
         cta: 'Écris-moi',

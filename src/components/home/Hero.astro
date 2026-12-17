@@ -26,9 +26,14 @@ const { hero } = home;
       ))}
     </h1>
     <p class="lead">{hero.lead}</p>
-    <Button href="#contact" class="hero__cta">
-      {hero.cta}
-    </Button>
+    <div class="hero__ctas">
+      <Button href="#offres" class="hero__cta">
+        {hero.offersCta}
+      </Button>
+      <Button href="#contact" variant="secondary" class="hero__cta">
+        {hero.cta}
+      </Button>
+    </div>
   </div>
 
   <PhotoCollage class="hero__collage" photo={portrait} alt={hero.photoAlt} priority cutout>
@@ -75,6 +80,13 @@ const { hero } = home;
     color: var(--color-rose);
   }
 
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+
   .hero__text :global(.hero__cta) {
     width: 100%;
   }
@@ -99,6 +111,10 @@ const { hero } = home;
   }
 
   @media (width >= 40rem) {
+    .hero__ctas {
+      width: auto;
+    }
+
     .hero__text :global(.hero__cta) {
       width: auto;
     }
