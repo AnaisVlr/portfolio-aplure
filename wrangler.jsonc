@@ -3,7 +3,11 @@
 {
   "name": "portfolio-aplure",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./dist" },
+  "assets": {
+    "directory": "./dist",
+    // Toute adresse inconnue reçoit dist/404.html avec le statut 404.
+    "not_found_handling": "404-page",
+  },
   // Requis par `wrangler preview` pour les aperçus des branches et des PR.
   "previews": {},
 }
