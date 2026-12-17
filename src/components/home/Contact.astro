@@ -40,6 +40,7 @@ const { contact } = home;
             class="copy"
             data-email={site.email}
             data-copied={contact.project.copied}
+            data-copy-failed={contact.project.copyFailed}
             aria-label={contact.project.copyLabel}
             hidden
           >
@@ -68,8 +69,14 @@ const { contact } = home;
     const status = button.nextElementSibling;
     button.hidden = false;
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(button.dataset.email ?? '');
-      if (status) status.textContent = button.dataset.copied ?? '';
+      let message = button.dataset.copied ?? '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? '');
+      } catch {
+        // Accès au presse-papiers refusé par le navigateur : on le dit au lieu de rester muet.
+        message = button.dataset.copyFailed ?? '';
+      }
+      if (status) status.textContent = message;
       setTimeout(() => {
         if (status) status.textContent = '';
       }, 3000);

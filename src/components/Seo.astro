@@ -33,6 +33,11 @@ const alternates =
   Object.fromEntries(locales.map((l) => [l, localizePath(path, l)] as const));
 const abs = (p: string) => new URL(p, Astro.site).href;
 const ogLocale = { fr: 'fr_FR', en: 'en_GB' } as const;
+// Texte de l'image de partage par défaut (public/og.jpg).
+const imageAlt = {
+  fr: "Anaïs Velcker : J'écoute. Je traduis. Je construis. Product owner, product designer, ingénieure informatique.",
+  en: 'Anaïs Velcker: I listen. I translate. I build. Product owner, product designer, software engineer.',
+} as const;
 
 const person = {
   '@type': 'Person',
@@ -85,6 +90,7 @@ const graph = {
 <meta property="og:image" content={abs(image)} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt[locale]} />
 <meta property="og:locale" content={ogLocale[locale]} />
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image" />
