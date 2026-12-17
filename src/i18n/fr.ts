@@ -39,6 +39,122 @@ export const fr = {
     linkedin: 'LinkedIn',
     copyright: (year: number) => `© Aplure Studio ${year}`,
   },
+  eriosPage: {
+    meta: {
+      title: 'ERIOS : faire de la place aux récits des soignants · Anaïs Velcker',
+      description:
+        "Étude de cas : le prototype d'un outil de notes médicales avec une IA intégrée, conçu avec Dedalus, le CHU et l'Université de Montpellier.",
+    },
+    back: 'Mon parcours',
+    dates: { from: 'Sept. 2023', to: 'sept. 2024' },
+    until: 'à',
+    title: 'Faire de la place aux récits des soignants.',
+    titleEm: 'Dans un dossier pensé pour les cases à cocher.',
+    lead: "Pendant ma dernière année d'école d'ingé, j'ai eu la chance de participer à ERIOS (Espace de Recherche et d'Intégration des Outils numériques en Santé), un consortium entre Dedalus, leader européen des logiciels de santé, le CHU de Montpellier et l'Université de Montpellier. Son but : construire avec les soignants le dossier patient informatisé de demain, en testant les nouveaux outils, dont l'IA, en conditions réelles.",
+    tagsLabel: 'Thèmes',
+    tags: ['UX/UI design', 'Recherche', 'Santé'],
+    problem: {
+      title: 'Le constat',
+      quote: '« Dans notre métier, on passe notre temps à raconter des histoires. »',
+      quoteSource: "Un médecin de l'équipe, le jour où le projet est né",
+      text: "Sauf que les logiciels de santé préfèrent des données structurées. Les notes libres n'y ont pas de vraie place : elles s'éparpillent dans le dossier, se recopient d'un écran à l'autre, et on perd du temps à les retrouver. Ce temps passé à documenter pèse lourd dans l'épuisement des soignants, et dans la qualité des soins apportés aux patients.",
+      idea: "C'est là que l'idée vient : et si toutes les notes vivaient au même endroit, avec une IA pour aider à les lire ?",
+    },
+    process: {
+      title: 'Les grandes étapes du projet',
+      toolLabel: 'Outil',
+      steps: [
+        {
+          title: 'Comprendre',
+          text: "Revue de la littérature, analyse des outils existants, échanges avec les soignants de l'équipe. J'y ai appris à faire de la vraie recherche, y compris académique : lire, trier et citer des articles scientifiques.",
+          tool: 'Zotero',
+        },
+        {
+          title: 'Explorer',
+          text: 'Sketchs, wireframes, plusieurs versions de chaque composant. Pour chaque idée, je note pourquoi on la garde ou pourquoi on la jette.',
+          tool: 'Miro',
+        },
+        {
+          title: 'Prototyper',
+          text: "Un prototype interactif dans Figma, en atomic design, fidèle au design system de l'éditeur. Les composants qui manquaient, comme ceux du chatbot, je les ai créés.",
+          tool: 'Figma',
+        },
+        {
+          title: 'Présenter',
+          text: "Des démos devant la R&D, des institutions de santé et des soignants, en français et en anglais. C'est là que le projet a trouvé ses soutiens.",
+          tool: 'Canva',
+        },
+      ],
+    },
+    result: {
+      title: 'Du sketch au prototype',
+      sketch: {
+        title: '1. Le sketch',
+        text: "Sur papier d'abord. Quatre variantes pour placer les trois zones de l'écran, le sommaire, les notes et l'assistant IA, et en discuter avec l'équipe.",
+        alt: "Quatre croquis à main levée de l'écran, numérotés de 1 à 4 : chacun place autrement le sommaire, les notes et l'assistant IA.",
+      },
+      wireframe: {
+        title: '2. Le wireframe',
+        text: "Dans Figma, en gris : la structure avant le style. On se met d'accord sur l'organisation de l'écran avant de parler couleurs et composants.",
+      },
+      prototype: {
+        title: '3. Le prototype',
+        text: "Le design system de l'éditeur, de vraies interactions, des données réalistes. Trois choix font la différence :",
+        caption:
+          "Écran redessiné pour ce portfolio, avec une patiente et des notes inventées. Les vraies maquettes restent chez Dedalus, et aucune donnée patient n'apparaît ici.",
+        points: [
+          {
+            title: 'Un sommaire qui se lit de deux façons',
+            text: 'Par date pour suivre le séjour, par type pour retrouver vite une note précise.',
+          },
+          {
+            title: 'Toutes les notes au même endroit',
+            text: "Un repère suit ta lecture et s'anime en même temps que le sommaire. On ne perd jamais sa place.",
+          },
+          {
+            title: 'Un assistant IA juste à côté',
+            text: 'Des prompts favoris en un clic : résumer la situation du patient en deux lignes, vulgariser un compte rendu.',
+          },
+        ],
+        note: "Chaque choix s'appuie sur des principes de perception (Gestalt)",
+      },
+      after: {
+        title: 'Et après',
+        text: "Le projet a continué après mon départ. Il est à l'origine d'ERIOS Assistant, l'IA générative que le CHU de Montpellier développe et héberge lui-même : les données ne sortent pas de l'hôpital. Elle aide les soignants à structurer leurs notes et à rédiger comptes rendus et courriers. Elle est aujourd'hui en expérimentation, notamment pour les comptes rendus des urgences pédiatriques.",
+        // Lien vers l'article (« Lire l'article sur ERIOS Assistant ») : affiché dès qu'une URL est renseignée.
+        link: { label: "Lire l'article sur ERIOS Assistant", href: '' },
+      },
+    },
+    learnings: {
+      title: "Ce que j'en garde",
+      items: [
+        {
+          title: "La recherche, ça s'apprend.",
+          text: "Revue de littérature, articles scientifiques, Zotero : j'ai appris à mener une vraie recherche, y compris académique, et à concevoir à partir de ce qu'elle m'apprend.",
+        },
+        {
+          title: 'Un choix de design, ça se justifie.',
+          text: "J'ai appris à m'appuyer sur la Gestalt et la psychologie cognitive pour défendre mes maquettes face aux différentes parties prenantes.",
+        },
+        {
+          title: 'Un prototype se construit comme du code.',
+          text: "Composants, variables, interactions : tout se prévoit dès le départ. J'ai recommencé plusieurs fois avant de le comprendre.",
+        },
+        {
+          title: "Le design, c'est là que je veux être.",
+          text: "Je venais du développement web. Ce projet m'a fait changer de cap.",
+        },
+      ],
+      note: "C'est pendant ce projet que je suis passée du code au design. Je n'ai pas changé d'avis depuis.",
+    },
+    contact: {
+      title: 'Une idée à faire exister ?',
+      titleEm: 'Parlons-en.',
+      text: "Comme pour ERIOS, je peux t'aider à passer de l'idée au prototype : comprendre le besoin, explorer des pistes, puis construire quelque chose qu'on peut montrer et tester.",
+      write: 'Écris-moi',
+      career: 'Voir tout mon parcours',
+    },
+  },
   home: {
     hero: {
       hello: "Salut, moi c'est Anaïs !",

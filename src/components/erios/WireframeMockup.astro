@@ -1,0 +1,212 @@
+---
+/**
+ * Wireframe de l'écran ERIOS (maquette « Schéma interface (redessiné) »), en SVG pour rester
+ * net, léger et suivre le thème. Purement décoratif : le texte à côté le décrit.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Panneaux : [x, y, largeur] (hauteur commune 385).
+const panels = { summary: [19, 77, 183], notes: [213, 77, 358], assistant: [583, 77, 194] };
+
+const summaryLines = [
+  [83, 115],
+  [115, 92],
+  [181, 77],
+  [213, 106],
+  [246, 123],
+  [279, 87],
+];
+
+const notes = [
+  { y: 119, h: 69, title: 115, lines: [288, 269, 240] },
+  { y: 221, h: 58, title: 144, lines: [288, 269], active: true },
+  { y: 315, h: 81, title: 115, lines: [288, 269, 240, 192] },
+];
+
+const markers = [202, 571, 777];
+---
+
+<svg
+  class:list={['wireframe', className]}
+  viewBox="0 0 796 481"
+  width="796"
+  height="481"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="frame" x="0.5" y="0.5" width="795" height="480" rx="8"></rect>
+
+  <!-- Bandeau patient -->
+  <rect class="panel" x="19" y="19" width="758" height="42" rx="6"></rect>
+  <circle class="bar" cx="44" cy="40" r="9.6"></circle>
+  <rect class="bar" x="63" y="32.5" width="135" height="6.7" rx="3.4"></rect>
+  <rect class="bar" x="63" y="44" width="87" height="4.8" rx="2.4"></rect>
+  <rect class="bar" x="596" y="37.3" width="163" height="5.8" rx="2.9"></rect>
+
+  <!-- Panneaux -->
+  {Object.values(panels).map(([x, y, w]) => (
+    <rect class="panel" x={x} y={y} width={w} height="385" rx="6" />
+  ))}
+
+  <!-- Sommaire -->
+  <text class="label" x="32.5" y="102">
+    Sommaire
+  </text>
+  <rect class="outline" x="32.5" y="115.5" width="156" height="25" rx="12.5"></rect>
+  <rect class="tint" x="37.5" y="118" width="76" height="19.2" rx="9.6"></rect>
+  <text class="small" x="53" y="131">
+    Par date
+  </text>
+  <text class="small" x="129" y="131">
+    Par type
+  </text>
+  <rect class="tint" x="29" y="217" width="163" height="23" rx="3"></rect>
+  <rect class="accent" x="32.5" y="225.5" width="129" height="6.7" rx="3.4"></rect>
+  {summaryLines.map(([y, w]) => (
+    <rect class="bar" x="32.5" y={77 + y} width={w} height="6.7" rx="3.4" />
+  ))}
+
+  <!-- Notes du séjour -->
+  <text class="label" x="229" y="102">
+    Notes du séjour
+  </text>
+  {notes.map((note) => (
+    <g>
+      <rect
+        class={note.active ? 'card card--active' : 'card'}
+        x="229"
+        y={note.y}
+        width="327"
+        height={note.h}
+        rx="4"
+      />
+      {note.active && <rect class="accent" x="229" y={note.y} width="2.9" height={note.h} />}
+      <rect class="bar" x="242.5" y={note.y + 11.5} width={note.title} height="6.7" rx="3.4" />
+      <rect class="bar" x="460" y={note.y + 11.5} width="77" height="5.8" rx="2.9" />
+      {note.lines.map((w, i) => (
+        <rect class="bar" x="242.5" y={note.y + 28.8 + i * 11.5} width={w} height="5.8" rx="2.9" />
+      ))}
+    </g>
+  ))}
+  <rect class="muted" x="229" y="411.5" width="327" height="34.6" rx="4"></rect>
+  <text class="small strong" x="242.5" y="432">
+    + Nouvelle note
+  </text>
+
+  <!-- Assistant IA -->
+  <text class="label" x="596" y="102">
+    Assistant IA
+  </text>
+  <rect class="chip" x="596" y="117.3" width="116.3" height="23" rx="11.5"></rect>
+  <text class="small chip-text" x="605.6" y="132.5">
+    Synthèse en 2 lignes
+  </text>
+  <rect class="chip" x="596" y="148" width="67.3" height="23" rx="11.5"></rect>
+  <text class="small chip-text" x="605.6" y="163.3">
+    Vulgariser
+  </text>
+  <rect class="tint" x="634.6" y="192.3" width="128.8" height="50" rx="8"></rect>
+  <rect class="bar" x="644" y="204" width="106" height="5.8" rx="2.9"></rect>
+  <rect class="bar" x="644" y="215.5" width="78" height="5.8" rx="2.9"></rect>
+  <rect class="muted" x="596" y="253.8" width="153.8" height="73" rx="8"></rect>
+  {[134, 122, 134, 86].map((w, i) => (
+    <rect class="bar" x="606" y={265 + i * 13.5} width={w} height="5.8" rx="2.9" />
+  ))}
+  <rect class="outline" x="596" y="411.5" width="167.3" height="34.6" rx="17.3"></rect>
+  <rect class="bar" x="608" y="425.9" width="86" height="5.8" rx="2.9"></rect>
+
+  <!-- Repères numérotés -->
+  {markers.map((cx, i) => (
+    <g>
+      <circle class="marker" cx={cx} cy="80.8" r="13.5" />
+      <text class="marker-text" x={cx} y="85.6" text-anchor="middle">
+        {i + 1}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .wireframe {
+    font-family: var(--font-sans);
+    fill: var(--color-text);
+  }
+
+  .frame {
+    fill: var(--color-surface);
+    stroke: var(--color-line);
+  }
+
+  .panel {
+    fill: var(--color-bg);
+    stroke: var(--color-line);
+  }
+
+  .card {
+    fill: none;
+    stroke: var(--color-line);
+  }
+
+  .card--active {
+    stroke: var(--color-rose);
+  }
+
+  .bar {
+    fill: color-mix(in srgb, var(--color-text) 35%, var(--color-bg));
+  }
+
+  .tint {
+    fill: color-mix(in srgb, var(--color-rose) 18%, var(--color-bg));
+  }
+
+  .accent {
+    fill: var(--color-rose);
+  }
+
+  .muted {
+    fill: color-mix(in srgb, var(--color-text) 12%, var(--color-bg));
+  }
+
+  .outline {
+    fill: none;
+    stroke: var(--color-line);
+  }
+
+  .chip {
+    fill: none;
+    stroke: var(--color-rose);
+  }
+
+  .chip-text {
+    fill: var(--color-rose);
+    font-weight: 600;
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .small {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .strong {
+    font-weight: 600;
+  }
+
+  .marker {
+    fill: var(--color-rose);
+  }
+
+  .marker-text {
+    fill: var(--color-on-accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+</style>
