@@ -19,7 +19,7 @@ const { ai } = t(Astro.props.locale).home;
     </div>
   </div>
 
-  <div class="flow">
+  <div class="flow" data-ai-flow>
     {ai.steps.map((step, i) => (
       <>
         {i > 0 && (
@@ -74,6 +74,44 @@ const { ai } = t(Astro.props.locale).home;
     </p>
   </div>
 </section>
+
+<script>
+  import { inView } from 'motion';
+  import { animate } from 'motion/mini';
+
+  /*
+   * Au scroll, les trois étapes apparaissent l'une après l'autre (opacité, 12 px de montée,
+   * 200 ms d'écart) et les flèches glissent dans le sens de lecture (maquette v3).
+   * Sans JavaScript ou avec prefers-reduced-motion, tout reste affiché d'emblée.
+   */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(width >= 64rem)').matches;
+
+  if (!reduced) {
+    for (const flow of document.querySelectorAll<HTMLElement>('[data-ai-flow]')) {
+      const items = [...flow.children] as HTMLElement[];
+      const arrowFrom = wide ? 'translateX(-12px)' : 'translateY(-12px)';
+      for (const item of items) {
+        item.style.opacity = '0';
+        item.style.transform = item.matches('.flow__arrow') ? arrowFrom : 'translateY(12px)';
+      }
+
+      inView(
+        flow,
+        () => {
+          items.forEach((item, i) => {
+            animate(
+              item,
+              { opacity: 1, transform: 'translate(0, 0)' },
+              { duration: 0.4, delay: i * 0.1, ease: 'easeOut' },
+            );
+          });
+        },
+        { amount: 0.3 },
+      );
+    }
+  }
+</script>
 
 <style>
   .section {
