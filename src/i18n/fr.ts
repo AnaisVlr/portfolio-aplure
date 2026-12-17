@@ -7,7 +7,7 @@ export const fr = {
   },
   a11y: {
     skipLink: 'Aller au contenu',
-    home: 'Anaïs Velcker, accueil',
+    home: 'Aplure Studio, accueil',
     themeDark: 'Passer en thème sombre',
     themeLight: 'Passer en thème clair',
     newTab: '(nouvel onglet)',

@@ -8,7 +8,7 @@ export const en: Dictionary = {
   },
   a11y: {
     skipLink: 'Skip to content',
-    home: 'Anaïs Velcker, home',
+    home: 'Aplure Studio, home',
     themeDark: 'Switch to dark theme',
     themeLight: 'Switch to light theme',
     newTab: '(new tab)',
