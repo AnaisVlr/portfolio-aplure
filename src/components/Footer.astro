@@ -1,12 +1,13 @@
 ---
 import { site } from '@/config/site';
-import { t, type Locale } from '@/i18n';
+import { localizePath, t, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
 }
 
-const { footer, a11y } = t(Astro.props.locale);
+const { locale } = Astro.props;
+const { footer, a11y } = t(locale);
 ---
 
 <footer class="site-footer">
@@ -27,6 +28,12 @@ const { footer, a11y } = t(Astro.props.locale);
             {footer.linkedin}
             <span class="visually-hidden"> {a11y.newTab}</span>
           </a>
+        </li>
+        <li>
+          <a href={localizePath('/mentions-legales/', locale)}>{footer.legal}</a>
+        </li>
+        <li>
+          <a href={localizePath('/accessibilite/', locale)}>{footer.accessibility}</a>
         </li>
         <li class="soft">{footer.copyright(new Date().getFullYear())}</li>
       </ul>
@@ -76,6 +83,10 @@ const { footer, a11y } = t(Astro.props.locale);
     align-items: center;
   }
 
+  .links li {
+    white-space: nowrap;
+  }
+
   @media (width >= 60rem) {
     .site-footer {
       padding-block: 48px;
@@ -87,8 +98,9 @@ const { footer, a11y } = t(Astro.props.locale);
     }
 
     .links {
-      flex-direction: row;
-      gap: 20px;
+      flex-flow: row wrap;
+      gap: 8px 20px;
+      justify-content: flex-end;
     }
 
     .bottom {
