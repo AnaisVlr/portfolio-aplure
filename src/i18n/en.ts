@@ -20,6 +20,7 @@ export const en: Dictionary = {
     navLabel: 'Main navigation',
     nav: [
       { label: 'Home', path: '/' },
+      { label: 'Career', path: '/parcours/' },
       { label: 'Blog', path: '/blog/' },
     ],
   },
@@ -38,6 +39,80 @@ export const en: Dictionary = {
     sobriety: 'Lightweight, accessible site: under 300 KB, AA contrast, dark mode available.',
     linkedin: 'LinkedIn',
     copyright: (year: number) => `© Aplure Studio ${year}`,
+  },
+  careerPage: {
+    meta: {
+      title: 'My career · Anaïs Velcker',
+      description:
+        'Engineer by training, product designer and front-end developer: my career step by step, from prep school to Aplure Studio.',
+    },
+    eyebrow: 'Career',
+    title: 'My career, <em>step by step.</em>',
+    lead: 'A path a little outside the boxes, and one that suits me: an engineer by training, I found my place where design, product and code meet.',
+    listLabel: 'The steps of my career, from the most recent to the oldest',
+    until: 'to',
+    steps: [
+      {
+        status: 'next',
+        from: 'Coming soon',
+        title: 'Freelance product designer',
+        org: 'Aplure Studio',
+        text: 'To support non-profits, local authorities and committed organisations, from the first idea to going live.',
+        aside: {
+          title: 'Why a studio?',
+          text: 'To choose my projects. I want to put design and code at the service of organisations that do good around them, and follow them from the idea all the way to launch.',
+        },
+        cta: { label: "Let's start a project", path: '/#contact' },
+        note: "What's next? It's being written right now.",
+      },
+      {
+        status: 'current',
+        from: 'Since 2024',
+        title: 'Product designer & product owner · Front-end engineer',
+        org: 'AB+ Software, SaaS SME · Montpellier',
+        text: 'I joined half designer, half developer. I set up a design system of about 20 components, from Figma to code, used across 4 applications.',
+      },
+      {
+        status: 'past',
+        from: 'Sept. 2023',
+        to: 'Sept. 2024',
+        title: 'UX/UI designer',
+        org: 'Dedalus × CHU × University of Montpellier · ERIOS project · Work-study contract',
+        text: 'The prototype of a medical notes tool with built-in AI, and a real introduction to research.',
+        link: { label: 'See the project', path: '/parcours/erios/' },
+      },
+      {
+        status: 'past',
+        from: 'June',
+        to: 'Aug. 2023',
+        title: 'Full stack developer',
+        org: 'Denpasar, Bali, Indonesia · Internship',
+        text: 'A full stack application that brings farmers and the government together in one place, to simplify ordering and shipping fertiliser.',
+      },
+      {
+        status: 'past',
+        from: '2022',
+        title: 'National winner',
+        org: "Nuit de l'Info",
+        text: 'With my team: an online escape game to raise awareness of STIs among young people, HIV in particular.',
+      },
+      {
+        status: 'past',
+        from: '2021',
+        to: '2024',
+        title: 'Engineering school, computer science and management',
+        org: 'Polytech Montpellier',
+        text: 'For the first time, I enjoyed almost every class.',
+      },
+      {
+        status: 'past',
+        from: '2019',
+        to: '2021',
+        title: 'Integrated prep school',
+        org: 'Polytech Marseille',
+        text: 'After a science baccalaureate, an engineering school to keep my options open.',
+      },
+    ],
   },
   home: {
     hero: {
