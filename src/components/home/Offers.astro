@@ -33,7 +33,9 @@ const { offers } = t(Astro.props.locale).home;
 
   <div class="foot">
     <p class="hand note">{offers.note}</p>
-    <Button href="#contact" variant="secondary">{offers.cta}</Button>
+    <Button href="#contact" variant="secondary">
+      {offers.cta}
+    </Button>
   </div>
 </section>
 
