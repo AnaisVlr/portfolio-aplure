@@ -218,7 +218,7 @@ export const fr = {
     hero: {
       hello: "Salut, moi c'est Anaïs !",
       lines: ["J'écoute", 'Je traduis', 'Je construis'],
-      lead: 'Je conçois et développe des services web accessibles et sobres, du besoin jusqu’à la mise en ligne. Product owner, product designer et développeuse : un seul interlocuteur, rien ne se perd en route.',
+      lead: 'Je conçois et développe des services web accessibles et sobres, du besoin jusqu’à la mise en ligne. Product owner, product designer et développeuse : une seule personne pour que rien ne se perde en route.',
       cta: 'On en parle ?',
       offersCta: 'Voir ce que je propose',
       photoAlt: "Portrait d'Anaïs Velcker, souriante",
@@ -330,6 +330,7 @@ export const fr = {
         link: 'Voir le projet',
       },
       all: 'Tout mon parcours, de la prépa à Aplure',
+      allCta: 'Voir le parcours',
       more: [
         {
           label: 'Agriculture · Bali · 2023',

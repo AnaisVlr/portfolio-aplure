@@ -218,7 +218,7 @@ export const en: Dictionary = {
     hero: {
       hello: "Hi, I'm Anaïs!",
       lines: ['I listen', 'I translate', 'I build'],
-      lead: 'I design and build accessible, lightweight web services, from the first need to launch. Product owner, product designer and developer: one person to talk to, nothing lost along the way.',
+      lead: 'I design and build accessible, lightweight web services, from the first need to launch. Product owner, product designer and developer: one person, so nothing gets lost along the way.',
       cta: "Let's talk",
       offersCta: 'See what I offer',
       photoAlt: 'Portrait of Anaïs Velcker, smiling',
@@ -328,6 +328,7 @@ export const en: Dictionary = {
         link: 'See the project',
       },
       all: 'My whole career, from prep school to Aplure',
+      allCta: 'See my career',
       more: [
         {
           label: 'Agriculture · Bali · 2023',

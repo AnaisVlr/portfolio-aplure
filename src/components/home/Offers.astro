@@ -17,7 +17,7 @@ const { offers } = t(Astro.props.locale).home;
 
   <div class="families">
     {offers.families.map((family) => (
-      <div class={`family tone--${family.tone}`}>
+      <div class="family">
         <h3 class="family__title">{family.title}</h3>
         <ul class="family__offers" role="list">
           {family.offers.map((offer) => (
@@ -44,29 +44,19 @@ const { offers } = t(Astro.props.locale).home;
     scroll-margin-top: 16px;
   }
 
-  .tone--rose {
-    --tone: var(--color-rose);
-  }
-
-  .tone--violet {
-    --tone: var(--color-violet);
-  }
-
-  .tone--green {
-    --tone: var(--color-green);
-  }
-
   .families {
     display: grid;
-    gap: 40px;
+    gap: 24px;
   }
 
+  /* Une carte rose par famille d'offres, comme les blocs roses de la section IA. */
   .family {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding-block-start: 20px;
-    border-top: 3px solid var(--tone);
+    gap: 20px;
+    padding: 32px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--color-rose) 9%, var(--color-bg));
   }
 
   .family__title {
@@ -75,12 +65,12 @@ const { offers } = t(Astro.props.locale).home;
     line-height: 1.3;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--tone);
+    color: var(--color-label);
   }
 
   .family__offers {
     display: grid;
-    gap: 16px;
+    gap: 24px;
     padding: 0;
     list-style: none;
   }
@@ -88,16 +78,12 @@ const { offers } = t(Astro.props.locale).home;
   .offer {
     display: grid;
     gap: 8px;
-    padding: 20px;
-    border-radius: var(--radius);
-    background: var(--color-surface);
   }
 
   .offer__title {
-    font-family: var(--font-serif);
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .offer__text {
@@ -121,7 +107,6 @@ const { offers } = t(Astro.props.locale).home;
   @media (width >= 64rem) {
     .families {
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
     }
 
     .foot {

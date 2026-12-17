@@ -1,5 +1,5 @@
 ---
-/** Lien stylé en bouton. Primaire = rose (un seul par écran), secondaire = contour. */
+/** Lien stylé en bouton, sans flèche. Primaire = rose (un seul par écran), secondaire = contour. */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
@@ -16,9 +16,6 @@ const { variant = 'primary', size = 'md', block = false, class: className, ...at
   {...attrs}
 >
   <slot />
-  <span class="btn__arrow" aria-hidden="true">
-    →
-  </span>
 </a>
 
 <style>
@@ -65,13 +62,5 @@ const { variant = 'primary', size = 'md', block = false, class: className, ...at
   .btn--secondary:hover {
     background: var(--color-text);
     color: var(--color-bg);
-  }
-
-  .btn__arrow {
-    transition: translate 0.2s;
-  }
-
-  .btn:hover .btn__arrow {
-    translate: 3px 0;
   }
 </style>

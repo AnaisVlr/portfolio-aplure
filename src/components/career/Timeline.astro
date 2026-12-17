@@ -54,7 +54,6 @@ const { careerPage } = t(locale);
           {step.link && (
             <a class="step__link" href={localizePath(step.link.path, locale)}>
               {step.link.label}
-              <span aria-hidden="true">→</span>
             </a>
           )}
           {step.note && <p class="hand step__note">{step.note}</p>}
@@ -348,14 +347,6 @@ const { careerPage } = t(locale);
 
   .step__link:hover {
     text-decoration: underline;
-  }
-
-  .step__link span {
-    transition: translate 0.2s;
-  }
-
-  .step__link:hover span {
-    translate: 3px 0;
   }
 
   /* Bulle « Pourquoi un studio ? » : petite note violette, légèrement penchée. */
