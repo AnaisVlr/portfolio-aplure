@@ -17,9 +17,9 @@ export const fr = {
   header: {
     cta: 'On en parle ?',
     navLabel: 'Navigation principale',
-    // La page Parcours rejoindra ce menu quand elle sera en ligne.
     nav: [
       { label: 'Accueil', path: '/' },
+      { label: 'Parcours', path: '/parcours/' },
       { label: 'Blog', path: '/blog/' },
     ],
   },
@@ -38,6 +38,80 @@ export const fr = {
     sobriety: 'Site sobre et accessible : moins de 300 Ko, contrastes AA, thème sombre disponible.',
     linkedin: 'LinkedIn',
     copyright: (year: number) => `© Aplure Studio ${year}`,
+  },
+  careerPage: {
+    meta: {
+      title: 'Mon parcours · Anaïs Velcker',
+      description:
+        'Ingénieure de formation, product designer et développeuse front : mon parcours étape par étape, de la prépa à Aplure Studio.',
+    },
+    eyebrow: 'Parcours',
+    title: 'Mon parcours, <em>étape par étape.</em>',
+    lead: "Un parcours un peu hors des cases, et qui me ressemble : ingénieure de formation, j'ai trouvé ma place là où le design, le produit et le code se croisent.",
+    listLabel: 'Les étapes de mon parcours, de la plus récente à la plus ancienne',
+    until: 'à',
+    steps: [
+      {
+        status: 'next',
+        from: 'Bientôt',
+        title: 'Designeuse produit freelance',
+        org: 'Aplure Studio',
+        text: "Pour accompagner les assos, les collectivités et les structures engagées, de l'idée à la mise en ligne.",
+        aside: {
+          title: 'Pourquoi un studio ?',
+          text: "Pour choisir mes projets. Je veux mettre le design et le code au service de structures qui font du bien autour d'elles, et les suivre de l'idée jusqu'à la mise en ligne.",
+        },
+        cta: { label: 'Lancer un projet ensemble', path: '/#contact' },
+        note: "Et la suite ? Elle s'écrit en ce moment.",
+      },
+      {
+        status: 'current',
+        from: 'Depuis 2024',
+        title: 'Product designer & product owner · Ingénieure front',
+        org: 'AB+ Software, PME SaaS · Montpellier',
+        text: "Arrivée moitié design, moitié dev. J'y ai mis en place un design system d'environ 20 composants, de Figma jusqu'au code, utilisé sur 4 applications.",
+      },
+      {
+        status: 'past',
+        from: 'Sept. 2023',
+        to: 'sept. 2024',
+        title: 'Designeuse UX/UI',
+        org: 'Dedalus × CHU × Université de Montpellier · Projet ERIOS · Contrat de professionnalisation',
+        text: "Le prototype d'un outil de notes médicales avec une IA intégrée, et une vraie initiation à la recherche.",
+        link: { label: 'Voir le projet', path: '/parcours/erios/' },
+      },
+      {
+        status: 'past',
+        from: 'Juin',
+        to: 'août 2023',
+        title: 'Développeuse full stack',
+        org: 'Denpasar, Bali, Indonésie · Stage',
+        text: "Une application full stack qui réunit les fermiers et l'État au même endroit, pour simplifier la commande et l'envoi des engrais.",
+      },
+      {
+        status: 'past',
+        from: '2022',
+        title: 'Lauréate nationale',
+        org: "Nuit de l'Info",
+        text: 'Avec mon équipe : un escape game en ligne pour sensibiliser les jeunes aux IST, et en particulier au VIH.',
+      },
+      {
+        status: 'past',
+        from: '2021',
+        to: '2024',
+        title: "École d'ingénieurs, spécialité informatique et gestion",
+        org: 'Polytech Montpellier',
+        text: 'Pour la première fois, presque tous les cours me plaisaient.',
+      },
+      {
+        status: 'past',
+        from: '2019',
+        to: '2021',
+        title: 'Prépa intégrée',
+        org: 'Polytech Marseille',
+        text: "Après un bac S, une école d'ingé pour garder des portes ouvertes.",
+      },
+    ],
   },
   home: {
     hero: {
