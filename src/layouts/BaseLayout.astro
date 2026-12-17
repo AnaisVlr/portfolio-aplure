@@ -19,6 +19,8 @@ interface Props extends SeoProps {
 const { locale, title, description, grid = false, ...seo } = Astro.props;
 const { meta, a11y } = t(locale);
 const homeHref = localizePath('/', locale);
+// Fond du thème sombre (tokens.css), pour la barre d'adresse des navigateurs mobiles.
+const darkBg = '#0b1d51';
 ---
 
 <!doctype html>
@@ -41,11 +43,17 @@ const homeHref = localizePath('/', locale);
       crossorigin
     />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f6f2ea" />
-    <!-- Appliqué avant l'affichage pour éviter un flash du thème clair. -->
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={darkBg} media="(prefers-color-scheme: dark)" />
+    <!--
+      Appliqué avant l'affichage pour éviter un flash du thème clair. Sans choix enregistré,
+      le thème suit le réglage du système.
+    -->
     <script is:inline>
       try {
-        if (localStorage.getItem('theme') === 'dark')
+        const saved = localStorage.getItem('theme');
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && systemDark))
           document.documentElement.dataset.theme = 'dark';
       } catch {
         /* stockage indisponible */

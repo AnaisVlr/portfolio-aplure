@@ -385,6 +385,7 @@ export const en: Dictionary = {
         copy: 'Copy',
         copyLabel: 'Copy the email address',
         copied: 'Address copied',
+        copyFailed: 'Copy failed: please select the address manually',
       },
       hiring: {
         title: 'Hiring?',

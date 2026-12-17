@@ -395,6 +395,7 @@ export const fr = {
         copy: 'Copier',
         copyLabel: "Copier l'adresse e-mail",
         copied: 'Adresse copiée',
+        copyFailed: "Copie impossible : sélectionnez l'adresse à la main",
       },
       hiring: {
         title: 'Tu recrutes ?',
