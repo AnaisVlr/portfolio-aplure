@@ -103,7 +103,9 @@ export const en: Dictionary = {
           'Montpellier University Hospital × Dedalus × University of Montpellier.',
           'A medical notes tool with built-in AI.',
         ],
+        link: 'See the project',
       },
+      all: 'My whole career, from prep school to Aplure',
       more: [
         {
           label: 'Agriculture · Bali · 2023',

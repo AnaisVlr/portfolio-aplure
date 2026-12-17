@@ -105,7 +105,9 @@ export const fr = {
           'CHU de Montpellier × Dedalus × Université de Montpellier.',
           'Un outil de notes médicales avec une IA intégrée.',
         ],
+        link: 'Voir le projet',
       },
+      all: 'Tout mon parcours, de la prépa à Aplure',
       more: [
         {
           label: 'Agriculture · Bali · 2023',
