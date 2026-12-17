@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Génère des polices allégées (sous-ensemble latin + axes figés) dans public/fonts.
 # Prérequis : pip install fonttools brotli
-# Usage : scripts/build-fonts.sh <dossier contenant les woff2 @fontsource-variable>
+# Usage : scripts/build-fonts.sh <dossier contenant les woff2 @fontsource>
+#   (@fontsource/dm-serif-display et @fontsource-variable/caveat, dossiers files/)
 set -euo pipefail
 SRC=${1:?dossier source requis}
 OUT=public/fonts
@@ -14,15 +15,11 @@ subset() { # $1 source, $2 sortie, $3 fonctionnalités OpenType conservées
     --flavor=woff2 --output-file="$OUT/$2"
 }
 
-# Fraunces : SOFT=0 et WONK=1 comme dans la maquette, seules les graisses utilisées sont gardées.
-fonttools varLib.instancer "$SRC/fraunces-latin-full-normal.woff2" SOFT=0 WONK=1 wght=400:700 \
-  -o "$TMP/fraunces-normal.ttf" -q
-fonttools varLib.instancer "$SRC/fraunces-latin-full-italic.woff2" SOFT=0 WONK=1 wght=400:600 \
-  -o "$TMP/fraunces-italic.ttf" -q
-subset "$TMP/fraunces-normal.ttf" fraunces-normal.woff2
-subset "$TMP/fraunces-italic.ttf" fraunces-italic.woff2
-fonttools varLib.instancer "$SRC/inter-latin-wght-normal.woff2" wght=400:700 -o "$TMP/inter.ttf" -q
-subset "$TMP/inter.ttf" inter.woff2
-# Caveat sans « calt » (variantes manuscrites aléatoires) : -50 % de poids.
-subset "$SRC/caveat-latin-wght-normal.woff2" caveat.woff2 kern
+# Titres : DM Serif Display, une seule graisse (400), droit et italique.
+subset "$SRC/dm-serif-display-latin-400-normal.woff2" dm-serif-display-normal.woff2
+subset "$SRC/dm-serif-display-latin-400-italic.woff2" dm-serif-display-italic.woff2
+# Notes manuscrites : Caveat figée en graisse 700, sans « calt » (variantes aléatoires).
+fonttools varLib.instancer "$SRC/caveat-latin-wght-normal.woff2" wght=700 -o "$TMP/caveat.ttf" -q
+subset "$TMP/caveat.ttf" caveat.woff2 kern
+# Le texte courant utilise la police du système : aucun fichier.
 ls -l "$OUT"

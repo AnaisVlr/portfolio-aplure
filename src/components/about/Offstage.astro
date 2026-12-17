@@ -1,13 +1,13 @@
 ---
 import { t, type Locale } from '@/i18n';
 import escalade from '@/assets/escalade.png';
-import PhotoCollage from './PhotoCollage.astro';
+import PhotoCollage from '@/components/home/PhotoCollage.astro';
 
 interface Props {
   locale: Locale;
 }
 
-const { offstage } = t(Astro.props.locale).home;
+const { offstage } = t(Astro.props.locale).careerPage;
 ---
 
 <section class="section container" aria-labelledby="offstage-title">

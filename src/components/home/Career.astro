@@ -70,7 +70,6 @@ const eriosHref = localizePath('/parcours/erios/', Astro.props.locale);
         <a class="erios__link" href={eriosHref}>
           {erios.link}
           <span class="visually-hidden"> : {erios.title}</span>
-          <span aria-hidden="true">→</span>
         </a>
       </article>
     </div>
@@ -86,8 +85,8 @@ const eriosHref = localizePath('/parcours/erios/', Astro.props.locale);
       <li class="all">
         <a class="tile all__link" href={careerHref}>
           <span class="all__text">{career.all}</span>
-          <span class="all__arrow" aria-hidden="true">
-            →
+          <span class="all__cta" aria-hidden="true">
+            {career.allCta}
           </span>
         </a>
       </li>
@@ -273,16 +272,6 @@ const eriosHref = localizePath('/parcours/erios/', Astro.props.locale);
     text-decoration: underline;
   }
 
-  .erios__link span[aria-hidden],
-  .all__arrow {
-    transition: translate 0.2s;
-  }
-
-  .erios__link:hover span[aria-hidden],
-  .all__link:hover .all__arrow {
-    translate: 6px 0;
-  }
-
   /* Tuile « Tout mon parcours » : toute la tuile est un lien vers la page Parcours. */
   .all {
     display: flex;
@@ -308,11 +297,10 @@ const eriosHref = localizePath('/parcours/erios/', Astro.props.locale);
     text-decoration-thickness: 1px;
   }
 
-  .all__arrow {
-    font-family: var(--font-serif);
-    font-size: 4rem;
+  .all__cta {
     font-weight: 600;
-    line-height: 1;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   @media (width >= 48rem) {
