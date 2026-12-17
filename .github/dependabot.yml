@@ -1,0 +1,31 @@
+# Mises à jour automatiques : une PR groupée par semaine pour npm et une pour les actions GitHub.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # TypeScript 7 n'est pas encore pris en charge par @astrojs/check ni typescript-eslint
+      # (peer dependencies limitées à TypeScript 6). À retirer quand ils le supporteront.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

@@ -32,11 +32,28 @@ const { contact } = home;
           <Button href={`mailto:${site.email}`}>{contact.project.cta}</Button>
           <p class="hand note">{contact.project.note}</p>
         </div>
+        <p class="email">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <!-- Affiché seulement si le presse-papiers est disponible (amélioration progressive). -->
+          <button
+            type="button"
+            class="copy"
+            data-email={site.email}
+            data-copied={contact.project.copied}
+            data-copy-failed={contact.project.copyFailed}
+            aria-label={contact.project.copyLabel}
+            hidden
+          >
+            {contact.project.copy}
+          </button>
+          <span class="visually-hidden" role="status"></span>
+        </p>
       </div>
 
       <div class="door door--hiring">
         <h3 class="door__title">{contact.hiring.title}</h3>
         <p class="soft">{contact.hiring.text}</p>
+        <p>{contact.hiring.availability}</p>
         <Button href={site.linkedin} variant="secondary" target="_blank" rel="noopener me">
           {contact.hiring.cta}
           <span class="visually-hidden"> {a11y.newTab}</span>
@@ -45,6 +62,27 @@ const { contact } = home;
     </div>
   </div>
 </section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy')) {
+    if (!navigator.clipboard) continue;
+    const status = button.nextElementSibling;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      let message = button.dataset.copied ?? '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? '');
+      } catch {
+        // Accès au presse-papiers refusé par le navigateur : on le dit au lieu de rester muet.
+        message = button.dataset.copyFailed ?? '';
+      }
+      if (status) status.textContent = message;
+      setTimeout(() => {
+        if (status) status.textContent = '';
+      }, 3000);
+    });
+  }
+</script>
 
 <style>
   .section {
@@ -117,6 +155,41 @@ const { contact } = home;
   .action :global(.btn),
   .door--hiring :global(.btn) {
     width: 100%;
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    font-weight: 500;
+  }
+
+  .email a {
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .email a:hover {
+    text-decoration: underline;
+  }
+
+  .copy {
+    padding: 4px 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    background: none;
+    color: var(--color-text-soft);
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
   }
 
   .note {

@@ -1,0 +1,446 @@
+---
+/**
+ * Chemin du parcours (maquette Parcours v3). Une étape à venir en pointillés, puis le passé
+ * en ligne pleine qui se dessine au scroll. Sans JavaScript ou avec prefers-reduced-motion,
+ * la ligne est déjà tracée et tout le texte est visible.
+ */
+import Button from '@/components/Button.astro';
+import { localizePath, t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { careerPage } = t(locale);
+---
+
+<div class="timeline" data-timeline>
+  <svg class="path" aria-hidden="true" focusable="false">
+    <path class="path__next"></path>
+    <path class="path__past"></path>
+    <circle class="path__cursor" r="6"></circle>
+  </svg>
+  <div class="track" aria-hidden="true" data-track></div>
+  <ol class="steps" aria-label={careerPage.listLabel}>
+    {careerPage.steps.map((step) => (
+      <li class:list={['step', `step--${step.status}`]} data-step>
+        <p class="step__date" data-reveal>
+          {step.from}
+          {step.to && (
+            <>
+              {' '}
+              <span aria-hidden="true">→</span>
+              <span class="visually-hidden">{careerPage.until}</span> {step.to}
+            </>
+          )}
+        </p>
+        <span class="step__dot" aria-hidden="true" data-dot />
+        <div class="step__body" data-reveal>
+          <h2 class="step__title">{step.title}</h2>
+          <p class="step__org">{step.org}</p>
+          <p class="step__text">{step.text}</p>
+          {step.aside && (
+            <div class="bubble">
+              <p class="bubble__title">{step.aside.title}</p>
+              <p>{step.aside.text}</p>
+            </div>
+          )}
+          {step.cta && (
+            <Button href={localizePath(step.cta.path, locale)} class="step__cta">
+              {step.cta.label}
+            </Button>
+          )}
+          {step.link && (
+            <a class="step__link" href={localizePath(step.link.path, locale)}>
+              {step.link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+          {step.note && <p class="hand step__note">{step.note}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { scroll } from 'motion';
+  import { animate } from 'motion/mini';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
+    const svg = list.querySelector('svg')!;
+    const nextPath = svg.querySelector<SVGPathElement>('.path__next')!;
+    const pastPath = svg.querySelector<SVGPathElement>('.path__past')!;
+    const cursor = svg.querySelector<SVGCircleElement>('.path__cursor')!;
+    const track = list.querySelector<HTMLElement>('[data-track]')!;
+    const steps = [...list.querySelectorAll<HTMLElement>('[data-step]')];
+    const dots = steps.map((step) => step.querySelector<HTMLElement>('[data-dot]')!);
+
+    let points: { x: number; y: number }[] = [];
+    let total = 0;
+    let stops: number[] = [];
+    let progress = reduced ? 1 : 0;
+    const reached = new Set<number>([0]);
+
+    // Vague douce : chaque tronçon part vers la droite et revient vers la gauche.
+    const wave = (pts: { x: number; y: number }[], amp: number) =>
+      pts.reduce((d, p, i) => {
+        if (i === 0) return `M${p.x} ${p.y}`;
+        const prev = pts[i - 1];
+        const h = (p.y - prev.y) / 3;
+        return `${d} C${prev.x + amp} ${prev.y + h} ${p.x - amp} ${p.y - h} ${p.x} ${p.y}`;
+      }, '');
+
+    // La ligne descend toujours : on retrouve la longueur qui correspond à une hauteur.
+    const lengthAtY = (y: number) => {
+      let lo = 0;
+      let hi = total;
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (pastPath.getPointAtLength(mid).y < y) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    };
+
+    const reveal = (index: number) => {
+      if (reached.has(index)) return;
+      reached.add(index);
+      steps[index].classList.add('is-reached');
+      animate(
+        steps[index].querySelectorAll<HTMLElement>('[data-reveal]'),
+        { opacity: 1, transform: 'translateY(0)' },
+        { duration: 0.25, ease: 'easeOut' },
+      );
+    };
+
+    const render = () => {
+      if (!total) return;
+      const length = total * progress;
+      pastPath.style.strokeDashoffset = `${total - length}`;
+      const tip = pastPath.getPointAtLength(length);
+      cursor.setAttribute('cx', `${tip.x}`);
+      cursor.setAttribute('cy', `${tip.y}`);
+      if (reduced) return;
+      stops.forEach((stop, i) => {
+        if (length >= stop - 1) reveal(i + 1);
+      });
+    };
+
+    const layout = () => {
+      const box = list.getBoundingClientRect();
+      points = dots.map((dot) => {
+        const r = dot.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+      });
+      const amp = window.matchMedia('(width >= 64rem)').matches ? 56 : 32;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      nextPath.setAttribute('d', wave(points.slice(0, 2), amp));
+      pastPath.setAttribute('d', wave(points.slice(1), amp));
+      total = pastPath.getTotalLength();
+      pastPath.style.strokeDasharray = `${total} ${total}`;
+      stops = points.slice(1).map((p) => lengthAtY(p.y));
+      track.style.top = `${points[1].y}px`;
+      track.style.height = `${points[points.length - 1].y - points[1].y}px`;
+      render();
+    };
+
+    list.classList.add('timeline--drawn');
+    if (reduced) list.classList.add('timeline--still');
+
+    if (!reduced) {
+      steps.slice(1).forEach((step) => {
+        for (const el of step.querySelectorAll<HTMLElement>('[data-reveal]')) {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+        }
+      });
+
+      // Un élément qui reçoit le focus clavier doit toujours être visible.
+      list.addEventListener('focusin', (event) => {
+        const index = steps.findIndex((step) => step.contains(event.target as Node));
+        if (index > 0) reveal(index);
+      });
+
+      scroll(
+        (p: number) => {
+          const atBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          const ratio = atBottom ? 1 : p;
+          const first = points[1];
+          const last = points[points.length - 1];
+          if (!first || !last) return;
+          progress = ratio >= 1 ? 1 : lengthAtY(first.y + ratio * (last.y - first.y)) / total;
+          render();
+        },
+        { target: track, offset: ['start 70%', 'end 70%'] },
+      );
+    }
+
+    new ResizeObserver(layout).observe(list);
+  }
+</script>
+
+<style>
+  .timeline {
+    --dot: 18px;
+    --dot-x: 10px;
+
+    position: relative;
+    padding-block-end: var(--section-space);
+  }
+
+  .steps {
+    padding: 0;
+    list-style: none;
+  }
+
+  .path {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+  }
+
+  .timeline--drawn .path {
+    display: block;
+  }
+
+  .path__next {
+    stroke: var(--color-violet);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  .path__past {
+    stroke: var(--color-violet);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .path__cursor {
+    fill: var(--color-rose);
+    stroke: var(--color-bg);
+    stroke-width: 2;
+  }
+
+  .timeline--still .path__cursor {
+    display: none;
+  }
+
+  .track {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    pointer-events: none;
+  }
+
+  /* Mobile : le point à gauche, la date au-dessus du titre. */
+  .step {
+    display: grid;
+    position: relative;
+    grid-template-columns: var(--dot) minmax(0, 1fr);
+    gap: 8px 20px;
+    align-items: start;
+  }
+
+  /* Sans JavaScript : un trait droit relie les points. */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: -8px;
+    left: calc(var(--dot-x) - 1px);
+    border-left: 2px solid var(--color-violet);
+  }
+
+  .step--next::before {
+    border-left-style: dashed !important;
+  }
+
+  .timeline--drawn .step::before {
+    display: none;
+  }
+
+  .step__date {
+    grid-column: 2;
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+  }
+
+  .step--current .step__date {
+    color: var(--color-rose);
+  }
+
+  .step__dot {
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1;
+    width: var(--dot);
+    height: var(--dot);
+    margin-top: -1px;
+    border: 2px solid var(--color-rose);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition: background-color 0.25s ease-out;
+  }
+
+  .step--next .step__dot {
+    border: 1.5px dashed var(--color-violet);
+  }
+
+  .step--current .step__dot,
+  .step.is-reached .step__dot {
+    background: var(--color-rose);
+  }
+
+  .step__body {
+    display: flex;
+    grid-column: 2;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    max-width: 760px;
+    padding-block-end: 40px;
+  }
+
+  .step__title {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+  }
+
+  .step--next .step__title {
+    color: var(--color-text-soft);
+  }
+
+  .step__org {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-text-soft);
+  }
+
+  .step__text {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-text-soft);
+  }
+
+  .step__link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .step__link:hover {
+    text-decoration: underline;
+  }
+
+  .step__link span {
+    transition: translate 0.2s;
+  }
+
+  .step__link:hover span {
+    translate: 3px 0;
+  }
+
+  /* Bulle « Pourquoi un studio ? » : petite note violette, légèrement penchée. */
+  .bubble {
+    display: grid;
+    gap: 4px;
+    width: calc(100% - 8px);
+    max-width: 420px;
+    margin-block: 8px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--color-violet);
+    border-radius: var(--radius) var(--radius) var(--radius) 2px;
+    background: var(--color-surface);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    rotate: 2deg;
+  }
+
+  .bubble__title {
+    font-family: var(--font-hand);
+    font-size: var(--text-hand);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-violet);
+  }
+
+  .step__cta {
+    margin-block-start: 8px;
+  }
+
+  .step__note {
+    --tilt: 1.5deg;
+
+    margin-block-start: 8px;
+    color: var(--color-violet);
+  }
+
+  /* Desktop : date à droite d'une colonne de 200 px, puis le point, puis le contenu. */
+  @media (width >= 64rem) {
+    .timeline {
+      --dot-x: calc(200px + 28px + 10px);
+    }
+
+    .step {
+      grid-template-columns: 200px 20px minmax(0, 1fr);
+      column-gap: 28px;
+    }
+
+    .step__date {
+      grid-row: 1;
+      grid-column: 1;
+      padding-block-start: 4px;
+      text-align: end;
+    }
+
+    .step__dot {
+      grid-column: 2;
+      justify-self: center;
+      margin-top: 4px;
+    }
+
+    .step:not(:last-child)::before {
+      top: 13px;
+      bottom: -13px;
+    }
+
+    .step__body {
+      grid-row: 1;
+      grid-column: 3;
+      padding-block-end: 56px;
+    }
+  }
+
+  /* Grand écran : la bulle se pose à droite de la première étape. */
+  @media (width >= 80rem) {
+    .step--next {
+      padding-inline-end: 300px;
+    }
+
+    .bubble {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 260px;
+      margin: 0;
+    }
+  }
+</style>

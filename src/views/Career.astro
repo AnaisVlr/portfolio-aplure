@@ -1,0 +1,77 @@
+---
+import Timeline from '@/components/career/Timeline.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localizePath, t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { careerPage, header } = t(locale);
+const abs = (path: string) => new URL(localizePath(path, locale), Astro.site).href;
+
+// Page de profil : elle décrit la personne déjà déclarée dans Seo.astro (#person).
+const jsonLd = {
+  '@type': 'ProfilePage',
+  '@id': `${abs('/parcours/')}#page`,
+  url: abs('/parcours/'),
+  name: careerPage.meta.title,
+  description: careerPage.meta.description,
+  inLanguage: locale,
+  mainEntity: { '@id': new URL('/#person', Astro.site).href },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: header.nav[0].label, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: careerPage.eyebrow, item: abs('/parcours/') },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={careerPage.meta.title}
+  description={careerPage.meta.description}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="intro">
+      <p class="eyebrow">{careerPage.eyebrow}</p>
+      <h1 class="title" set:html={careerPage.title} />
+      <p class="lead">{careerPage.lead}</p>
+    </header>
+
+    <Timeline locale={locale} />
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-block: 48px 56px;
+  }
+
+  /* Libellé de rubrique : seulement sur mobile, où la navigation est plus discrète (maquette). */
+  .eyebrow {
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-rose);
+  }
+
+  @media (width >= 48rem) {
+    .intro {
+      gap: 24px;
+      padding-block: 80px 72px;
+    }
+
+    .eyebrow {
+      display: none;
+    }
+  }
+</style>

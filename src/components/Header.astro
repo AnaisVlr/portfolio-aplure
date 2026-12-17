@@ -2,7 +2,7 @@
 import Button from './Button.astro';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { t, type Locale } from '@/i18n';
+import { localizePath, t, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
@@ -11,6 +11,14 @@ interface Props {
 
 const { locale, homeHref } = Astro.props;
 const { a11y, header } = t(locale);
+
+/* Page active : l'accueil seulement sur « / », les autres rubriques sur toute leur arborescence. */
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const links = header.nav.map((item) => {
+  const href = localizePath(item.path, locale);
+  const active = item.path === '/' ? current === href : current.startsWith(href);
+  return { ...item, href, active };
+});
 ---
 
 <header class="site-header">
@@ -22,11 +30,27 @@ const { a11y, header } = t(locale);
           .
         </span>
       </a>
+      <nav class="nav" aria-label={header.navLabel}>
+        <ul class="nav__list" role="list">
+          {links.map((link) => (
+            <li>
+              <a
+                class:list={['nav__link', { 'nav__link--active': link.active }]}
+                href={link.href}
+                aria-current={link.active ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <span class="sep" aria-hidden="true"></span>
       <div class="utils">
         <LangSwitch locale={locale} />
         <ThemeToggle locale={locale} />
       </div>
-      <Button href="#contact" class="cta">
+      <Button href={`${homeHref}#contact`} class="cta">
         {header.cta}
       </Button>
     </div>
@@ -39,7 +63,7 @@ const { a11y, header } = t(locale);
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
-    padding-block: 16px;
+    padding-block: 16px 0;
     border-bottom: 1px solid var(--color-line);
   }
 
@@ -58,6 +82,42 @@ const { a11y, header } = t(locale);
 
   .logo__dot {
     color: var(--color-rose);
+  }
+
+  /* Mobile : la navigation passe sur une deuxième ligne, toujours visible (pas de menu burger). */
+  .nav {
+    order: 1;
+    width: 100%;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: 28px;
+  }
+
+  .nav__link {
+    display: block;
+    padding-block: 12px 10px;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav__link:hover {
+    border-bottom-color: var(--color-line);
+  }
+
+  /* Page active : couleur ET barre, l'information ne passe pas par la couleur seule. */
+  .nav__link--active,
+  .nav__link--active:hover {
+    border-bottom-color: currentcolor;
+    color: var(--color-rose);
+  }
+
+  .sep {
+    display: none;
   }
 
   .utils {
@@ -81,7 +141,6 @@ const { a11y, header } = t(locale);
   @media (width >= 40rem) {
     .bar {
       gap: 20px;
-      padding-block: 20px;
     }
 
     .logo {
@@ -90,6 +149,30 @@ const { a11y, header } = t(locale);
 
     .utils {
       gap: 20px;
+    }
+  }
+
+  /* Desktop : tout sur une ligne, navigation à droite avant les outils. */
+  @media (width >= 64rem) {
+    .bar {
+      flex-wrap: nowrap;
+      padding-block: 20px;
+    }
+
+    .nav {
+      order: 0;
+      width: auto;
+    }
+
+    .nav__link {
+      padding-block: 6px 4px;
+    }
+
+    .sep {
+      display: block;
+      width: 1px;
+      height: 20px;
+      background: var(--color-line);
     }
   }
 </style>
