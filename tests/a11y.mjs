@@ -8,7 +8,7 @@ import { serve } from './serve.mjs';
 const port = 4322;
 const pages = readdirSync('dist', { recursive: true })
   .map(String)
-  .filter((f) => f.endsWith('index.html'))
+  .filter((f) => f.endsWith('index.html') || f === '404.html')
   .map((f) => `/${f.replace(/index\.html$/, '')}`);
 
 const server = await serve(port);

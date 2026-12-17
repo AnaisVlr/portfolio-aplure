@@ -38,7 +38,85 @@ export const en: Dictionary = {
     taglineEm: 'And yes to plenty of others.',
     sobriety: 'Lightweight, accessible site: under 300 KB, AA contrast, dark mode available.',
     linkedin: 'LinkedIn',
+    legal: 'Legal notice',
+    accessibility: 'Accessibility',
     copyright: (year: number) => `© Aplure Studio ${year}`,
+  },
+  legalPage: {
+    meta: {
+      title: 'Legal notice · Anaïs Velcker',
+      description:
+        'Publisher, host and personal data of aplure-studio.com: who publishes the site, where it is hosted and what is collected.',
+    },
+    title: 'Legal notice',
+    sections: [
+      {
+        title: 'Publisher',
+        body: [
+          'aplure-studio.com is published by Anaïs Velcker, as an individual.',
+          'Contact: {email}',
+          'Publication director: Anaïs Velcker.',
+        ],
+      },
+      {
+        title: 'Hosting',
+        body: [
+          'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States. Website: <a href="https://www.cloudflare.com/">cloudflare.com</a>.',
+        ],
+      },
+      {
+        title: 'Personal data and cookies',
+        body: [
+          'This site sets no cookies, uses no audience measurement tool and has no forms.',
+          'The only setting stored in your browser is your theme choice (light or dark), which never leaves your device.',
+          'Like any host, Cloudflare processes technical connection data (including IP addresses) to deliver pages and protect the site from attacks.',
+          'If you write by email, your message is only used to reply to you. You can ask for access to your data or its deletion at any time at the same address.',
+        ],
+      },
+      {
+        title: 'Intellectual property',
+        body: [
+          'Texts, photos and illustrations on this site belong to Anaïs Velcker unless stated otherwise. Logos of the tools mentioned belong to their respective owners.',
+        ],
+      },
+    ],
+  },
+  a11yPage: {
+    meta: {
+      title: 'Accessibility · Anaïs Velcker',
+      description:
+        'Accessibility commitment of aplure-studio.com: the standard followed, the tests run and how to report a problem.',
+    },
+    title: 'Accessibility',
+    sections: [
+      {
+        title: 'Commitment',
+        body: [
+          'This site is designed to be usable by everyone, whatever their device, software or disability. It follows the French RGAA 4.1 accessibility standard, based on WCAG 2.1 level AA.',
+        ],
+      },
+      {
+        title: 'Compliance status',
+        body: [
+          'This site has not yet been through a full RGAA audit by an external body. Under the standard, it is therefore declared <strong>non-compliant</strong> until that audit takes place, even though no defect is currently known.',
+        ],
+      },
+      {
+        title: 'Tests',
+        body: [
+          'On every change, each page is tested automatically with axe-core (WCAG 2.2 level AA and best practices), in light and dark themes, on mobile and desktop. The HTML is validated automatically.',
+          'Manual checks are added on top: full keyboard navigation, a skip link to the content, AA contrast, and respect for the system “reduce motion” setting.',
+          'Technologies used: HTML, CSS, JavaScript (content stays available without JavaScript).',
+        ],
+      },
+      {
+        title: 'Report a problem',
+        body: [
+          'If some content is inaccessible or hard to use, write to {email} describing the page and the problem: I will reply and send you the content in another format if needed.',
+        ],
+      },
+    ],
+    updated: 'Page updated on 17 December 2026.',
   },
   careerPage: {
     meta: {
