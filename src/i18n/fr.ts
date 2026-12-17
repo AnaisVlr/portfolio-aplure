@@ -37,7 +37,86 @@ export const fr = {
     taglineEm: "Et oui à plein d'autres.",
     sobriety: 'Site sobre et accessible : moins de 300 Ko, contrastes AA, thème sombre disponible.',
     linkedin: 'LinkedIn',
+    legal: 'Mentions légales',
+    accessibility: 'Accessibilité',
     copyright: (year: number) => `© Aplure Studio ${year}`,
+  },
+  /** Pages « Mentions légales » et « Accessibilité » : sections de texte simple (HTML autorisé). */
+  legalPage: {
+    meta: {
+      title: 'Mentions légales · Anaïs Velcker',
+      description:
+        'Éditrice, hébergeur et données personnelles du site aplure-studio.com : qui publie le site, où il est hébergé et ce qui est collecté.',
+    },
+    title: 'Mentions légales',
+    sections: [
+      {
+        title: 'Éditrice du site',
+        body: [
+          'Le site aplure-studio.com est édité par Anaïs Velcker, à titre personnel.',
+          'Contact : {email}',
+          'Directrice de la publication : Anaïs Velcker.',
+        ],
+      },
+      {
+        title: 'Hébergement',
+        body: [
+          'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Site : <a href="https://www.cloudflare.com/" hreflang="en">cloudflare.com</a>.',
+        ],
+      },
+      {
+        title: 'Données personnelles et cookies',
+        body: [
+          "Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne contient aucun formulaire.",
+          'Le seul réglage enregistré dans votre navigateur est votre choix de thème (clair ou sombre), qui ne quitte jamais votre appareil.',
+          "Comme tout hébergeur, Cloudflare traite des données techniques de connexion (dont l'adresse IP) pour acheminer les pages et protéger le site contre les attaques.",
+          "Si vous écrivez par e-mail, votre message sert uniquement à vous répondre. Vous pouvez demander à tout moment l'accès à vos données ou leur suppression à la même adresse.",
+        ],
+      },
+      {
+        title: 'Propriété intellectuelle',
+        body: [
+          "Les textes, photos et illustrations de ce site appartiennent à Anaïs Velcker, sauf mention contraire. Les logos d'outils cités appartiennent à leurs éditeurs respectifs.",
+        ],
+      },
+    ],
+  },
+  a11yPage: {
+    meta: {
+      title: 'Accessibilité · Anaïs Velcker',
+      description:
+        "Engagement d'accessibilité du site aplure-studio.com : référentiel suivi, tests réalisés et moyen de signaler un problème.",
+    },
+    title: 'Accessibilité',
+    sections: [
+      {
+        title: 'Engagement',
+        body: [
+          "Ce site est conçu pour être utilisable par tout le monde, quels que soient le matériel, le logiciel ou le handicap. Il suit les règles du RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité), qui reprend les critères WCAG 2.1 de niveau AA.",
+        ],
+      },
+      {
+        title: 'État de conformité',
+        body: [
+          "Ce site n'a pas encore fait l'objet d'un audit RGAA complet réalisé par un organisme externe. Au sens du référentiel, il est donc déclaré <strong>non conforme</strong> tant que cet audit n'a pas eu lieu, même si aucun défaut n'est connu à ce jour.",
+        ],
+      },
+      {
+        title: 'Tests réalisés',
+        body: [
+          'À chaque modification, chaque page est testée automatiquement avec axe-core (WCAG 2.2 niveau AA et bonnes pratiques), en thème clair et sombre, sur mobile et sur ordinateur. Le code HTML est validé automatiquement.',
+          "S'y ajoutent des vérifications manuelles : navigation complète au clavier, lien d'évitement vers le contenu, contrastes AA, respect du réglage « réduire les animations » du système.",
+          'Technologies utilisées : HTML, CSS, JavaScript (le contenu reste accessible sans JavaScript).',
+        ],
+      },
+      {
+        title: 'Signaler un problème',
+        body: [
+          'Si un contenu vous est inaccessible ou difficile à utiliser, écrivez à {email} en décrivant la page et le problème : je vous répondrai et vous transmettrai le contenu sous une autre forme si besoin.',
+        ],
+      },
+    ],
+    updated: 'Page mise à jour le 17 décembre 2026.',
   },
   careerPage: {
     meta: {
@@ -316,6 +395,7 @@ export const fr = {
         copy: 'Copier',
         copyLabel: "Copier l'adresse e-mail",
         copied: 'Adresse copiée',
+        copyFailed: "Copie impossible : sélectionnez l'adresse à la main",
       },
       hiring: {
         title: 'Tu recrutes ?',

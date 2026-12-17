@@ -19,7 +19,13 @@ const types = {
 
 export function serve(port, root = 'dist') {
   const server = createServer(async (req, res) => {
-    let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    let path;
+    try {
+      path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    } catch {
+      res.writeHead(400).end('Bad request');
+      return;
+    }
     if (path.endsWith('/')) path += 'index.html';
     try {
       const body = await readFile(join(root, path));
